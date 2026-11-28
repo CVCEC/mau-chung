@@ -106,7 +106,7 @@
   </section>
 
   <!-- 4. Nút, nhãn, sao -->
-  <section class="muc">
+  <section class="muc" data-ttv-noi-dung>
     <div class="khung">
       <h2 class="ttv-tieu-de">Nút, nhãn phản hồi, sao thưởng</h2>
       <div class="ttv-the">
@@ -127,6 +127,47 @@
           <span class="ttv-sao"></span><span class="ttv-sao ttv-sao-tat"></span><span class="ttv-sao ttv-sao-tat"></span>
         </div>
         <p style="color:var(--ttv-chu-phu);margin:12px 0 0;font-size:.9rem">Lớp: <code>.ttv-nut</code>, <code>.ttv-nut-phu</code>, <code>.ttv-nhan-dung</code>, <code>.ttv-nhan-sai</code>, <code>.ttv-huy-hieu</code>, <code>.ttv-sao</code>, <code>.ttv-sao-tat</code>. Dùng phím Tab để xem viền focus.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4b. Hệ nút chung (28-11-2026) -->
+  <section class="muc">
+    <div class="khung">
+      <h2 class="ttv-tieu-de">Hệ nút chung (từ 28-11-2026)</h2>
+      <div class="ttv-the">
+        <div class="hang">
+          <button class="ttv-nut" type="button"><span data-ttv-bt="phat"></span>Bắt đầu</button>
+          <button class="ttv-nut-phu" type="button"><span data-ttv-bt="loa"></span>Nghe lại</button>
+          <button class="ttv-nut-nhe" type="button">Bỏ qua</button>
+          <button class="ttv-nut ttv-nut-nho" type="button">Nút nhỏ 44px</button>
+          <button class="ttv-nut" type="button" disabled>Chưa mở</button>
+        </div>
+        <div class="hang">
+          <button class="ttv-nut-bieu-tuong" type="button" aria-label="Nghe"><span data-ttv-bt="loa"></span></button>
+          <button class="ttv-nut-bieu-tuong" type="button" aria-label="Gợi ý"><span data-ttv-bt="goi-y"></span></button>
+          <button class="ttv-nut-bieu-tuong" type="button" aria-label="Làm lại"><span data-ttv-bt="lam-lai"></span></button>
+          <button class="ttv-nut-bieu-tuong" type="button" aria-label="Thu giọng" aria-pressed="true"><span data-ttv-bt="micro"></span></button>
+          <button class="ttv-nut-en" type="button" aria-expanded="false" onclick="this.setAttribute('aria-expanded', this.getAttribute('aria-expanded')!=='true')">English</button>
+        </div>
+        <div class="ttv-cac-buoc" role="tablist" aria-label="Các bước">
+          <button class="ttv-tab-buoc xong" role="tab" aria-selected="false">1 · Nghe</button>
+          <button class="ttv-tab-buoc" role="tab" aria-selected="true">2 · Hiểu lời</button>
+          <button class="ttv-tab-buoc" role="tab" aria-selected="false">3 · Nhớ lời</button>
+          <button class="ttv-tab-buoc" role="tab" aria-selected="false">4 · Chơi</button>
+          <button class="ttv-tab-buoc" role="tab" aria-selected="false">5 · Cùng chơi</button>
+        </div>
+        <div class="hang" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px">
+          <button class="ttv-o-chon" type="button" onclick="this.classList.remove('ttv-nay');void this.offsetWidth;this.classList.add('dung','ttv-nay')">con trâu</button>
+          <button class="ttv-o-chon" type="button" onclick="this.classList.remove('ttv-lac');void this.offsetWidth;this.classList.add('sai','ttv-lac')">con trau</button>
+          <button class="ttv-o-chon" type="button" aria-pressed="true">con trầu</button>
+          <button class="ttv-o-chon" type="button">cơn trâu</button>
+        </div>
+        <div class="hang">
+          <span class="ttv-sao-hien" role="img" aria-label="Được 3 sao"><span class="ttv-sao"></span><span class="ttv-sao"></span><span class="ttv-sao"></span></span>
+          <span style="display:inline-flex;gap:10px;color:var(--ttv-chu)"><span data-ttv-bt="sao"></span><span data-ttv-bt="dung"></span><span data-ttv-bt="sai"></span><span data-ttv-bt="tiep"></span><span data-ttv-bt="lui"></span><span data-ttv-bt="sach"></span><span data-ttv-bt="nha"></span><span data-ttv-bt="ban-do"></span><span data-ttv-bt="nhac"></span><span data-ttv-bt="tro-choi"></span><span data-ttv-bt="khoa"></span></span>
+        </div>
+        <p style="color:var(--ttv-chu-phu);margin:12px 0 0;font-size:.9rem">Lớp mới: <code>.ttv-nut-nhe</code>, <code>.ttv-nut-nho</code>, <code>.ttv-nut-bieu-tuong</code>, <code>.ttv-nut-en</code>, <code>.ttv-o-chon</code> (+ <code>.dung</code>, <code>.sai</code>), <code>.ttv-cac-buoc</code>/<code>.ttv-tab-buoc</code>, hiệu ứng <code>.ttv-hien</code>, <code>.ttv-lac</code>, <code>.ttv-nay</code>, <code>.ttv-sao-hien</code>. Biểu tượng: <code>&lt;span data-ttv-bt="loa"&gt;</code> hoặc <code>TTV.bieuTuong("loa")</code>. Bấm hai ô đáp án đầu để xem hiệu ứng đúng/sai. Nhấn Tab ngay khi mở trang để thấy link "Bỏ qua tới nội dung".</p>
       </div>
     </div>
   </section>

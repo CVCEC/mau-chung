@@ -80,8 +80,8 @@
   })();
 
   var CHU = {
-    vi: { nav: "Các góc học", ngonNgu: "Ngôn ngữ", logo: "Về cổng Trường Tiếng Việt Của Em", vao: "Vào học →", lienHe: "Liên hệ" },
-    en: { nav: "Learning corners", ngonNgu: "Language", logo: "Back to Trường Tiếng Việt Của Em", vao: "Start →", lienHe: "Contact" }
+    vi: { nav: "Các góc học", ngonNgu: "Ngôn ngữ", logo: "Về cổng Trường Tiếng Việt Của Em", vao: "Vào học →", lienHe: "Liên hệ", boQua: "Bỏ qua tới nội dung" },
+    en: { nav: "Learning corners", ngonNgu: "Language", logo: "Back to Trường Tiếng Việt Của Em", vao: "Start →", lienHe: "Contact", boQua: "Skip to content" }
   };
 
   function docNgonNgu() {
@@ -217,6 +217,8 @@
       b.type = "button";
       b.lang = ma;
       b.setAttribute("data-ttv-ma", ma);
+      b.setAttribute("aria-label", ma === "vi" ? "Tiếng Việt" : "English");
+      b.title = ma === "vi" ? "Tiếng Việt" : "English";
       b.addEventListener("click", function () { datNgonNgu(ma); });
       nhom.appendChild(b);
     });
@@ -264,6 +266,7 @@
         nut[j].setAttribute("aria-pressed", nut[j].getAttribute("data-ttv-ma") === ngonNgu ? "true" : "false");
       }
     }
+    if (boQua) { boQua.textContent = CHU[ngonNgu].boQua; boQua.lang = ngonNgu; }
     if (chan) {
       var nhan = chan.querySelector(".ttv-lien-he-nhan");
       if (nhan) nhan.textContent = c.lienHe;
@@ -370,6 +373,69 @@
     setTimeout(function () { if (!daTraLoi) khoaGocHoc(muc); }, 4000);
   }
 
+  // ------------------------------------------------------------------
+  // BỎ QUA TỚI NỘI DUNG (28-11-2026): người dùng bàn phím nhấn Tab một lần là tới bài,
+  // không phải đi qua cả thanh góc học. Đích: [data-ttv-noi-dung] hoặc <main>.
+  // ------------------------------------------------------------------
+  var boQua = null;
+  function taoBoQua() {
+    var co = document.querySelector(".ttv-bo-qua");
+    if (trongKhung || co) return co;
+    var dich = document.querySelector("[data-ttv-noi-dung]") || document.querySelector("main");
+    if (!dich) return null;
+    if (!dich.id) dich.id = "ttv-noi-dung";
+    if (!dich.hasAttribute("tabindex")) dich.setAttribute("tabindex", "-1");
+    var a = tao("a", "ttv-bo-qua");
+    a.href = "#" + dich.id;
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      try { dich.focus({ preventScroll: true }); } catch (x) { dich.focus(); }
+      if (dich.scrollIntoView) dich.scrollIntoView({ block: "start" });
+    });
+    document.body.insertBefore(a, document.body.firstChild);
+    return a;
+  }
+
+  // ------------------------------------------------------------------
+  // BIỂU TƯỢNG NÉT ĐƠN (28-11-2026): thay emoji của hệ điều hành (mỗi máy vẽ một kiểu).
+  // TTV.bieuTuong("loa") trả về chuỗi <svg>; hoặc trong HTML: <span data-ttv-bt="loa"></span>.
+  // Biểu tượng chỉ để trang trí (aria-hidden); nút chỉ có biểu tượng phải có aria-label.
+  // Tên: loa, sao, dung, sai, dong, tiep, lui, lam-lai, goi-y, sach, micro, phat, tam-dung,
+  //      nha, khoa, ban-do, nhac, tro-choi.
+  // ------------------------------------------------------------------
+  var BIEU_TUONG = {
+    "loa": '<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 9a4 4 0 0 1 0 6"/><path d="M19 6.5a8 8 0 0 1 0 11"/>',
+    "sao": '<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>',
+    "dung": '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+    "sai": '<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>',
+    "dong": '<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>',
+    "tiep": '<path d="M5 12h14M13 6l6 6-6 6"/>',
+    "lui": '<path d="M19 12H5M11 6l-6 6 6 6"/>',
+    "lam-lai": '<path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4v4h4"/>',
+    "goi-y": '<path d="M9.5 18h5M10.5 21h3"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/>',
+    "sach": '<path d="M3.5 5h6a2.5 2.5 0 0 1 2.5 2.5V20a2 2 0 0 0-2-2H3.5z"/><path d="M20.5 5h-6A2.5 2.5 0 0 0 12 7.5V20a2 2 0 0 1 2-2h6.5z"/>',
+    "micro": '<path d="M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0z"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4M9 21h6"/>',
+    "phat": '<path d="M8 5.5l11 6.5-11 6.5z"/>',
+    "tam-dung": '<path d="M9 5.5v13M15 5.5v13"/>',
+    "nha": '<path d="M4 11l8-7 8 7"/><path d="M6.5 9.5V20h11V9.5"/>',
+    "khoa": '<path d="M6 11h12v9H6z"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3"/>',
+    "ban-do": '<path d="M3.5 6.5l5.5-2 6 2 5.5-2v13l-5.5 2-6-2-5.5 2z"/><path d="M9 4.5v13M15 6.5v13"/>',
+    "nhac": '<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>',
+    "tro-choi": '<path d="M7 9h10a4 4 0 0 1 0 8 3 3 0 0 1-2.4-1.2l-.6-.8h-4l-.6.8A3 3 0 0 1 7 17a4 4 0 0 1 0-8z"/><path d="M8.5 12v2M7.5 13h2"/>'
+  };
+  function bieuTuong(ten) {
+    var d = BIEU_TUONG[ten];
+    if (!d) return "";
+    return '<svg class="ttv-bt" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + d + "</svg>";
+  }
+  function ganBieuTuong(goc) {
+    var ds = (goc || document).querySelectorAll("[data-ttv-bt]:not([data-ttv-bt-xong])");
+    for (var i = 0; i < ds.length; i++) {
+      var svg = bieuTuong(ds[i].getAttribute("data-ttv-bt"));
+      if (svg) { ds[i].insertAdjacentHTML("afterbegin", svg); ds[i].setAttribute("data-ttv-bt-xong", ""); }
+    }
+  }
+
   function khoiDong() {
     var hienTai = gocHienTai();
     if (hienTai) ganMauGoc(document.documentElement, hienTai);
@@ -386,7 +452,9 @@
       }
     }
     chan = veChan();
+    boQua = taoBoQua();
     capNhatChu();
+    ganBieuTuong(document);
 
     if (hienTai) baoVeGocHoc(hienTai);
 
@@ -725,7 +793,9 @@
       var muc = gocHienTai(); if (muc) khoaGocHoc(muc, "thu");
       return false;
     },
-    trangTriCanh: trangTriCanh
+    trangTriCanh: trangTriCanh,
+    bieuTuong: bieuTuong,           // TTV.bieuTuong("loa") → chuỗi <svg>
+    ganBieuTuong: ganBieuTuong      // gắn lại cho phần trang vẽ sau (ví dụ màn chơi mới)
   };
 
   if (document.body) khoiDong();
