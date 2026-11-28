@@ -45,6 +45,9 @@
   --ttv-bo-goc: 24px;
   --ttv-bo-nut: 999px;
   --ttv-cham-toi-thieu: 44px;
+  --ttv-nut-cao: 48px;         /* nút thường; nút nhỏ dùng --ttv-cham-toi-thieu */
+  --ttv-bo-o-chon: 16px;       /* ô đáp án */
+  --ttv-chuyen: 120ms ease-out; /* mọi hiệu ứng nút: ngắn, nhẹ */
 
   /* Phông */
   --ttv-phong: "Nunito", system-ui, sans-serif;
@@ -97,13 +100,14 @@ body[data-ttv-nen="don-gian"] .ttv-canh-trang-tri { display: none; }
 
 /* ---------- Nút viên thuốc ---------- */
 .ttv-nut,
-.ttv-nut-phu {
+.ttv-nut-phu,
+.ttv-nut-nhe {
   box-sizing: border-box;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: .5em;
-  min-height: var(--ttv-cham-toi-thieu);
+  min-height: var(--ttv-nut-cao);
   min-width: var(--ttv-cham-toi-thieu);
   padding: 8px 24px;
   border-radius: var(--ttv-bo-nut);
@@ -116,32 +120,178 @@ body[data-ttv-nen="don-gian"] .ttv-canh-trang-tri { display: none; }
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
   user-select: none;
-  transition: transform .08s ease, border-bottom-width .08s ease;
+  transition: background-color var(--ttv-chuyen), transform var(--ttv-chuyen), box-shadow var(--ttv-chuyen);
 }
+/* Nổi khối nhẹ: bóng đặc 2px cùng tông, không gradient, không bóng mờ dày */
 .ttv-nut {
   background: var(--ttv-chinh);
   color: #FFFFFF;
   border: 2px solid var(--ttv-chinh);
-  border-bottom: 4px solid var(--ttv-chinh-dam);
+  box-shadow: 0 2px 0 var(--ttv-chinh-dam);
 }
 .ttv-nut-phu {
   background: var(--ttv-the);
   color: var(--ttv-chu);
   border: 2px solid var(--ttv-chu);
-  border-bottom: 4px solid var(--ttv-chu);
+  box-shadow: 0 2px 0 var(--ttv-chu);
 }
+/* Nút nhẹ: việc phụ (Bỏ qua, Đóng, Xem lại…) – không nổi khối */
+.ttv-nut-nhe {
+  background: transparent;
+  color: var(--ttv-chu);
+  border: 2px solid var(--ttv-vien);
+}
+.ttv-nut-nho { min-height: var(--ttv-cham-toi-thieu); padding: 6px 16px; font-size: 1rem; }
 .ttv-nut:hover { background: var(--ttv-chinh-dam); border-color: var(--ttv-chinh-dam); }
-.ttv-nut-phu:hover { background: var(--ttv-nen); }
+.ttv-nut-phu:hover,
+.ttv-nut-nhe:hover { background: var(--ttv-nen); }
 .ttv-nut:active,
-.ttv-nut-phu:active {
-  transform: translateY(2px);
-  border-bottom-width: 2px;
-  margin-bottom: 2px;
-}
+.ttv-nut-phu:active,
+.ttv-nut-nhe:active { transform: translateY(1px); box-shadow: none; }
 .ttv-nut[disabled],
 .ttv-nut-phu[disabled],
+.ttv-nut-nhe[disabled],
 .ttv-nut[aria-disabled="true"],
-.ttv-nut-phu[aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
+.ttv-nut-phu[aria-disabled="true"],
+.ttv-nut-nhe[aria-disabled="true"] {
+  background: var(--ttv-vien);
+  border-color: var(--ttv-vien);
+  color: var(--ttv-chu-mo);
+  box-shadow: none;
+  transform: none;
+  cursor: not-allowed;
+}
+
+/* Nút biểu tượng (loa, đóng, gợi ý…): tròn 48px; bắt buộc có aria-label */
+.ttv-nut-bieu-tuong {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--ttv-nut-cao);
+  height: var(--ttv-nut-cao);
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid var(--ttv-vien);
+  background: var(--ttv-the);
+  color: var(--ttv-chu);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: background-color var(--ttv-chuyen), transform var(--ttv-chuyen);
+}
+.ttv-nut-bieu-tuong:hover { background: var(--ttv-nen); }
+.ttv-nut-bieu-tuong:active { transform: translateY(1px); }
+.ttv-nut-bieu-tuong[aria-pressed="true"] { background: var(--ttv-goc-dam); border-color: var(--ttv-goc-dam); color: #FFFFFF; }
+
+/* Biểu tượng nét đơn (TTV.bieuTuong / data-ttv-bt): theo màu chữ */
+.ttv-bt { width: 1.35em; height: 1.35em; flex: 0 0 auto; vertical-align: -0.25em; }
+.ttv-nut-bieu-tuong .ttv-bt { width: 24px; height: 24px; }
+
+/* Nút giải thích tiếng Anh: một kiểu duy nhất cho mọi góc */
+.ttv-nut-en {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: .4em;
+  min-height: var(--ttv-cham-toi-thieu);
+  padding: 4px 14px;
+  border-radius: var(--ttv-bo-nut);
+  border: 2px solid var(--ttv-chu);
+  background: var(--ttv-the);
+  color: var(--ttv-chu);
+  font-family: var(--ttv-phong-tieu-de);
+  font-weight: 700;
+  font-size: .95rem;
+  cursor: pointer;
+  transition: background-color var(--ttv-chuyen);
+}
+.ttv-nut-en::before { content: "EN"; font-weight: 800; letter-spacing: .02em; padding-right: .45em; border-right: 2px solid currentColor; }
+.ttv-nut-en:hover { background: var(--ttv-nen); }
+.ttv-nut-en[aria-expanded="true"],
+.ttv-nut-en[aria-pressed="true"] { background: var(--ttv-chu); color: #FFFFFF; }
+
+/* Ô đáp án (chọn, ghép, sắp xếp) */
+.ttv-o-chon {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5em;
+  min-height: 56px;
+  padding: 10px 16px;
+  border-radius: var(--ttv-bo-o-chon);
+  border: 2px solid var(--ttv-vien);
+  background: var(--ttv-the);
+  color: var(--ttv-chu);
+  font: inherit;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: background-color var(--ttv-chuyen), border-color var(--ttv-chuyen), transform var(--ttv-chuyen);
+}
+.ttv-o-chon:hover { border-color: var(--ttv-goc-dam); }
+.ttv-o-chon:active { transform: translateY(1px); }
+.ttv-o-chon[aria-pressed="true"],
+.ttv-o-chon.dang-chon { border-color: var(--ttv-goc-dam); background: var(--ttv-goc-nhat); }
+.ttv-o-chon.dung { border-color: var(--ttv-dung); background: var(--ttv-dung-nen); color: var(--ttv-dung); }
+.ttv-o-chon.sai { border-color: var(--ttv-sai); background: var(--ttv-sai-nen); color: var(--ttv-sai); }
+.ttv-o-chon[disabled] { cursor: default; }
+
+/* Chip bước trong bài: luôn có số + chữ, cuộn ngang khi hẹp */
+.ttv-cac-buoc { display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px; scrollbar-width: thin; }
+.ttv-tab-buoc {
+  box-sizing: border-box;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: .4em;
+  min-height: var(--ttv-cham-toi-thieu);
+  padding: 4px 14px;
+  border-radius: var(--ttv-bo-nut);
+  border: 2px solid var(--ttv-vien);
+  background: var(--ttv-the);
+  color: var(--ttv-chu);
+  font-family: var(--ttv-phong-tieu-de);
+  font-weight: 700;
+  font-size: .95rem;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--ttv-chuyen), border-color var(--ttv-chuyen);
+}
+.ttv-tab-buoc[aria-current="step"],
+.ttv-tab-buoc[aria-selected="true"] { background: var(--ttv-goc-dam); border-color: var(--ttv-goc-dam); color: #FFFFFF; }
+.ttv-tab-buoc.xong::after { content: "✓"; font-weight: 800; }
+
+/* Hiệu ứng tiết chế: chạy một lần, ngắn */
+@keyframes ttv-hien { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@keyframes ttv-sai { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
+@keyframes ttv-dung { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }
+.ttv-hien { animation: ttv-hien 160ms ease-out both; }
+.ttv-lac { animation: ttv-sai 240ms ease-in-out 1; }
+.ttv-nay { animation: ttv-dung 200ms ease-out 1; }
+/* Ba ngôi sao hiện lần lượt khi xong trò (thay pháo giấy) */
+.ttv-sao-hien > * { animation: ttv-hien 200ms ease-out both; }
+.ttv-sao-hien > :nth-child(2) { animation-delay: 120ms; }
+.ttv-sao-hien > :nth-child(3) { animation-delay: 240ms; }
+
+/* Link "Bỏ qua tới nội dung": chỉ hiện khi dùng bàn phím */
+.ttv-bo-qua {
+  position: absolute;
+  left: 12px;
+  top: -100px;
+  z-index: 1000;
+  padding: 10px 18px;
+  border-radius: var(--ttv-bo-nut);
+  background: var(--ttv-chu);
+  color: #FFFFFF;
+  font-family: var(--ttv-phong-tieu-de);
+  font-weight: 700;
+  text-decoration: none;
+}
+.ttv-bo-qua:focus { top: 12px; outline: 3px solid var(--ttv-sao); outline-offset: 2px; }
 
 /* ---------- Nhãn phản hồi, sao, huy hiệu ---------- */
 .ttv-nhan-dung,
@@ -358,8 +508,8 @@ body[data-ttv-nen="don-gian"] .ttv-canh-trang-tri { display: none; }
   all: unset;
   box-sizing: border-box;
   min-width: var(--ttv-cham-toi-thieu);
-  min-height: 38px;
-  padding: 0 10px;
+  min-height: var(--ttv-cham-toi-thieu);
+  padding: 0 12px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -465,6 +615,11 @@ body[data-ttv-nen="don-gian"] .ttv-canh-trang-tri { display: none; }
 /* ---------- Focus bàn phím ---------- */
 .ttv-nut:focus-visible,
 .ttv-nut-phu:focus-visible,
+.ttv-nut-nhe:focus-visible,
+.ttv-nut-bieu-tuong:focus-visible,
+.ttv-nut-en:focus-visible,
+.ttv-o-chon:focus-visible,
+.ttv-tab-buoc:focus-visible,
 .ttv-the-goc:focus-visible,
 .ttv-thanh a:focus-visible,
 .ttv-thanh button:focus-visible,
@@ -478,7 +633,14 @@ body[data-ttv-nen="don-gian"] .ttv-canh-trang-tri { display: none; }
   box-shadow: 0 0 0 3px #FFFFFF;
 }
 
+/* Người dùng bật "Giảm chuyển động" trên máy: tắt mọi hoạt cảnh, kể cả của từng góc */
 @media (prefers-reduced-motion: reduce) {
-  .ttv-nut, .ttv-nut-phu, .ttv-the-goc { transition: none; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
   .ttv-the-goc:hover { transform: none; }
 }
