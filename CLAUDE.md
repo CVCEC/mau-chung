@@ -61,12 +61,15 @@
 - Chỉ người học có tài khoản và xem thành tích của mình (Góc học tập của em). Không làm chế độ, bảng theo dõi hay tài khoản riêng cho giáo viên, phụ huynh. Người dưới 13 tuổi do cha mẹ đăng ký và đồng ý (đã có ở cổng), nhưng không có trang theo dõi riêng cho cha mẹ.
 - Giáo viên chỉ có tab "Hoạt động" (gợi ý hoạt động trên lớp) của cổng; không làm thêm hướng dẫn giáo viên.
 - Góc học không tự ghi vào Firebase. Khi người học chơi xong một trò, góc học gọi `TTV.ghiKetQua({bai, hoatDong, soTroChoi, diem, diemToiDa, sao, thoiGianGiay})`; cổng ghi vào tài khoản.
-- Không thu ngày sinh, địa chỉ, số điện thoại, ảnh, giọng nói, vị trí. Luyện nói chỉ chạy trên máy. Không hiện tên thật.
+- Không thu ngày sinh, địa chỉ, số điện thoại, ảnh, bản ghi giọng nói, vị trí. Không hiện tên thật.
+- Luyện nói (theo Chính sách bảo mật 2026-11-29): Luyện thanh và Bảng âm chạy hoàn toàn trên máy. Luyện từ, Luyện câu, Hội thoại dùng nhận dạng giọng nói của trình duyệt (trình duyệt gửi giọng tới Google/Apple để đổi thành chữ; CVCEC không nhận, không lưu âm thanh) và tắt micro với hồ sơ dưới 13 tuổi. Không thêm chỗ nào gửi giọng nói đi mà chưa sửa Chính sách bảo mật.
 - Chỉ dùng dữ liệu cho nghiên cứu khi Chính sách bảo mật đã ghi mục đích này và người học (hoặc cha mẹ) đã đồng ý.
 - NGOẠI LỆ (CVCEC duyệt 29-11-2026): "Bảng theo dõi CVCEC" tại vietclass.cvcec.org/quan-tri/ chỉ mở cho tài khoản có trong admins/{uid}. Chỉ đọc; chỉ hiện số liệu tổng hợp, biệt danh và 6 ký tự đầu của mã tài khoản; KHÔNG hiện họ tên, email, tên gọi. Đây không phải bảng theo dõi cho giáo viên hay phụ huynh. Khi công bố, chỉ dùng số liệu gộp, bỏ nhóm dưới 10 người.
 
 ## Game bài học
 HTML/CSS/JS thuần; dữ liệu bài trong const BAI_HOC đầu script; chạm/kéo bằng Pointer Events; phản hồi "Đúng rồi!" / "Thử lại nhé"; xong một trò thì gọi `TTV.ghiKetQua(...)`.
+- Phản hồi thống nhất ở mọi góc (29-11-2026): nhãn chính "Đúng rồi!" / "Thử lại nhé" (EN "Correct!" / "Try again"); được thêm một câu gợi ý ngắn sau nhãn chính. 0 sao thì Trâu Con động viên, không khen.
+- Song ngữ: chữ hướng dẫn, nút, phản hồi theo TTV.ngonNgu() và sự kiện "ttv-ngon-ngu" (ở EN là tiếng Anh); chữ bài học giữ tiếng Việt (lang="vi").
 
 ## Cách làm việc
 - Trước khi sửa nhiều tệp, nêu kế hoạch ngắn và chờ tôi đồng ý.
