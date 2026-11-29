@@ -529,6 +529,20 @@ body[data-ttv-nen="don-gian"] .ttv-canh-trang-tri { display: none; }
   .ttv-thanh { gap: 8px; padding: 6px 10px; min-height: 56px; }
   .ttv-thanh-logo img { height: 32px; }
   .ttv-thanh-tab a { padding: 6px 10px; font-size: 14px; }
+  /* S6 (29-11-2026): trên điện thoại, hàng tab xuống dòng riêng, rộng hết thanh,
+     để chữ tab không bị cắt sát logo; lướt ngang thì tab dừng đúng mép. */
+  .ttv-thanh { flex-wrap: wrap; row-gap: 2px; }
+  .ttv-thanh-ngon-ngu { margin-left: auto; }
+  .ttv-thanh-tab {
+    order: 3;
+    flex: 1 0 100%;
+    min-width: 0;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 4px;
+    -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 28px), transparent);
+            mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 28px), transparent);
+  }
+  .ttv-thanh-tab li { scroll-snap-align: start; }
 }
 
 /* ---------- Chân trang ---------- */
