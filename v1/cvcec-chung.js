@@ -89,6 +89,13 @@
       var v = window.localStorage.getItem(KHOA_NGON_NGU);
       if (v === "vi" || v === "en") return v;
     } catch (e) {}
+    // N5 (29-11-2026): lần đầu vào (chưa chọn), máy không để tiếng Việt thì hiện tiếng Anh.
+    // Chỉ đọc, không ghi: người học bấm VI/EN thì lựa chọn được lưu như cũ.
+    try {
+      var ds = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || "vi"];
+      for (var i = 0; i < ds.length; i++) { var l = String(ds[i] || "").toLowerCase(); if (l.indexOf("vi") === 0) return "vi"; }
+      return ds.length && ds[0] ? "en" : "vi";
+    } catch (e2) {}
     return "vi";
   }
   function ghiNgonNgu(v) {
