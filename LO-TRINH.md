@@ -1,5 +1,7 @@
 # Lộ trình "Đường làng của Trâu Con"
 
+> **Cập nhật 29-11-2026:** Về Nhà Em đổi thành góc **Ẩm thực Việt** của Làng học tập Trâu Con (học tiếng Việt qua món ăn), không còn trong Lộ trình 15+.
+>
 > **Cập nhật 17-11-2026 (chị Trang):** lộ trình theo bậc chỉ dành cho tab **"Lộ trình theo khung năng lực"** (15+) của cổng, xương sống là Vui học tiếng Việt Quyển 1–2, cùng Về Nhà Em. Làng học tập Trâu Con (trẻ dưới 15 tuổi) giữ nguyên, không hiện bậc. Nhãn bậc của các góc khác dưới đây vẫn giữ trong `ttv-lo-trinh.js` để tham khảo, không hiện cho trẻ. Xem mục "Lộ trình học" trong CLAUDE.md.
 
 Nguồn dữ liệu duy nhất: [`v1/ttv-lo-trinh.js`](v1/ttv-lo-trinh.js) (`window.TTV_LO_TRINH`). Tài liệu này chỉ tóm tắt cho người đọc. Muốn sửa thì sửa trong tệp đó.
@@ -15,7 +17,7 @@ Lộ trình đối chiếu với Khung năng lực tiếng Việt dùng cho ngư
 | Lên phố | 4 | Trung cấp | Văn bản phức tạp, trừu tượng; so sánh, lập luận |
 | Văn Miếu | 5 | Cao cấp (thêm 26-11-2026) | Văn bản dài, khó, hàm ý; nói trôi chảy trong học tập, công việc; viết chặt chẽ, đúng văn phong |
 
-Lộ trình 15+ chỉ gồm Vui học tiếng Việt, thực hành Về Nhà Em và các bài CVCEC phát triển mới (ngữ pháp, viết văn, viết thơ vè, luyện nghe) đến Bậc 5; không trộn bài của các góc Làng học tập (CVCEC nhắc 26-11-2026). Bài mới: soạn mẫu, duyệt rồi mới làm tiếp. Nhãn bậc của các góc Làng bên dưới chỉ để tham khảo nội bộ, không hiện ở tab Lộ trình.
+Lộ trình 15+ chỉ gồm Vui học tiếng Việt và các bài CVCEC phát triển mới (ngữ pháp, viết văn, viết thơ vè, luyện nghe) đến Bậc 5; không trộn bài của các góc Làng học tập (CVCEC nhắc 26-11-2026). Bài mới: soạn mẫu, duyệt rồi mới làm tiếp. Nhãn bậc của các góc Làng bên dưới chỉ để tham khảo nội bộ, không hiện ở tab Lộ trình.
 
 Mỗi bậc có câu "Mình làm được…" cho 4 kỹ năng Nghe, Nói, Đọc, Viết (VI/EN). Nhóm người học dùng chung mã với tab Hoạt động của cổng: `5-8`, `9-14`, `nguoi-lon`.
 
@@ -34,7 +36,7 @@ Bài được gắn nhãn theo **độ khó ngôn ngữ** (độ dài văn bản
 | Hát cùng Trâu Con | | 12 đồng dao | 4 bài vè | 8 dân ca, hát ru | |
 | Bài học cuộc sống | | | | Lên Sáu (18) | Lên Tám (32) |
 | Khám phá Việt Nam | | 3 trạm | 22 trạm | 6 trạm lịch sử | |
-| Về Nhà Em | | | 8 món | | |
+| Ẩm thực Việt (venhaem, thuộc Làng từ 29-11-2026) | | | 8 món | | |
 | Luyện nói | Luyện thanh, Bảng âm | 10 chủ đề | 6 chủ đề | 8 chủ đề | |
 
 Tổng số bài có ghi kết quả: Bậc 0: 72 · Bậc 1: 52 · Bậc 2: 131 · Bậc 3: 118 · Bậc 4: 63 (không tính Luyện nói, vì góc này chạy trên máy, không gửi kết quả).
