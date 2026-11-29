@@ -556,7 +556,7 @@ body[data-ttv-nen="don-gian"] .ttv-canh-trang-tri { display: none; }
   color: var(--ttv-chu-mo);
 }
 .ttv-chan p { margin: 2px 0; }
-.ttv-chan a { color: var(--ttv-chu-mo); min-height: 24px; }
+.ttv-chan a { color: var(--ttv-chu-mo); display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; } /* S5: link email đủ vùng chạm 44px */
 /* Không làm mờ bằng opacity: --ttv-chu-mo (#5F6670) đạt 5,49:1 trên nền kem và 5,80:1 trên nền trắng. */
 .ttv-ban-quyen { color: var(--ttv-chu-mo); }
 
