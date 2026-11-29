@@ -356,6 +356,7 @@
       var d = e.data;
       if (!d || typeof d !== "object" || d.loai !== "cvcec-cong-tra-loi") return;
       daTraLoi = true;
+      if ((d.ngonNgu === "vi" || d.ngonNgu === "en") && d.ngonNgu !== ngonNgu) datNgonNgu(d.ngonNgu);  // theo ngôn ngữ của cổng
       if (d.hopLe !== true) { khoaGocHoc(muc); return; }
       cheDoHoc = d.cheDo === "thu" ? "thu" : "hoc";
       baiThu = typeof d.baiThu === "string" ? d.baiThu : null;
@@ -445,7 +446,19 @@
     }
   }
 
+  // Trong khung của cổng: người học đổi VI/EN ở cổng thì góc học đổi theo (29-11-2026).
+  // Trang nghe sự kiện "ttv-ngon-ngu" (detail.ngonNgu) để vẽ lại chữ hướng dẫn.
+  function ngheNgonNguCong() {
+    if (!trongKhung) return;
+    window.addEventListener("message", function (e) {
+      if (e.origin !== CONG || e.source !== window.parent) return;
+      var d = e.data;
+      if (d && typeof d === "object" && d.loai === "cvcec-ngon-ngu" && (d.ngonNgu === "vi" || d.ngonNgu === "en") && d.ngonNgu !== ngonNgu) datNgonNgu(d.ngonNgu);
+    });
+  }
+
   function khoiDong() {
+    ngheNgonNguCong();
     var hienTai = gocHienTai();
     if (hienTai) ganMauGoc(document.documentElement, hienTai);
 
