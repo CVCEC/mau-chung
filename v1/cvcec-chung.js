@@ -401,7 +401,7 @@
   // TTV.bieuTuong("loa") trả về chuỗi <svg>; hoặc trong HTML: <span data-ttv-bt="loa"></span>.
   // Biểu tượng chỉ để trang trí (aria-hidden); nút chỉ có biểu tượng phải có aria-label.
   // Tên: loa, sao, dung, sai, dong, tiep, lui, lam-lai, goi-y, sach, micro, phat, tam-dung,
-  //      nha, khoa, ban-do, nhac, tro-choi.
+  //      nha, khoa, ban-do, nhac, tro-choi, but, kinh-lup, mam, noi, muc-tieu, cup, la-ban, nguoi-lon.
   // ------------------------------------------------------------------
   var BIEU_TUONG = {
     "loa": '<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 9a4 4 0 0 1 0 6"/><path d="M19 6.5a8 8 0 0 1 0 11"/>',
@@ -421,7 +421,16 @@
     "khoa": '<path d="M6 11h12v9H6z"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3"/>',
     "ban-do": '<path d="M3.5 6.5l5.5-2 6 2 5.5-2v13l-5.5 2-6-2-5.5 2z"/><path d="M9 4.5v13M15 6.5v13"/>',
     "nhac": '<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>',
-    "tro-choi": '<path d="M7 9h10a4 4 0 0 1 0 8 3 3 0 0 1-2.4-1.2l-.6-.8h-4l-.6.8A3 3 0 0 1 7 17a4 4 0 0 1 0-8z"/><path d="M8.5 12v2M7.5 13h2"/>'
+    "tro-choi": '<path d="M7 9h10a4 4 0 0 1 0 8 3 3 0 0 1-2.4-1.2l-.6-.8h-4l-.6.8A3 3 0 0 1 7 17a4 4 0 0 1 0-8z"/><path d="M8.5 12v2M7.5 13h2"/>',
+    // thêm 29-11-2026
+    "but": '<path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z"/><path d="M14.5 6.5l3 3"/>',
+    "kinh-lup": '<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/>',
+    "mam": '<path d="M12 20v-8"/><path d="M12 12c0-4 3-6 7-6 0 4-3 6-7 6z"/><path d="M12 14c0-3-2.5-5-6-5 0 3 2.5 5 6 5z"/>',
+    "noi": '<path d="M4 5h16v11H9l-5 4z"/>',
+    "muc-tieu": '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8"/>',
+    "cup": '<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7M10 17h4"/>',
+    "la-ban": '<circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+    "nguoi-lon": '<circle cx="9" cy="7" r="3"/><circle cx="17" cy="9" r="2.3"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0M13.5 20a4 4 0 0 1 7 0"/>'
   };
   function bieuTuong(ten) {
     var d = BIEU_TUONG[ten];
@@ -794,7 +803,19 @@
       return false;
     },
     trangTriCanh: trangTriCanh,
-    bieuTuong: bieuTuong,           // TTV.bieuTuong("loa") → chuỗi <svg>
+    bieuTuong: bieuTuong,
+    // Phản hồi theo loại lỗi (29-11-2026, D5): TTV.goiYLoi(TTV.loaiLoi(dapAn, traLoi)) → câu gợi ý ngắn,
+    // nói về bài làm, không nói về con người (Hattie & Timperley, 2007). Không có loại lỗi → "Thử lại nhé".
+    goiYLoi: function (loai, nn) {
+      var en = (nn || ngonNgu) === "en";
+      var G = {
+        "dau-thanh": ["Gần đúng rồi! Các bạn chú ý dấu thanh nhé.", "Almost! Check the tone mark."],
+        "dau-chu": ["Gần đúng rồi! Các bạn chú ý dấu của chữ (ă, â, ê, ô, ơ, ư, đ) nhé.", "Almost! Check the letter marks (ă, â, ê, ô, ơ, ư, đ)."],
+        "trat-tu": ["Đủ từ rồi! Các bạn thử đổi thứ tự các từ nhé.", "All the words are there! Try a different word order."]
+      };
+      var g = G[loai];
+      return g ? g[en ? 1 : 0] : (en ? "Try again!" : "Thử lại nhé");
+    },           // TTV.bieuTuong("loa") → chuỗi <svg>
     ganBieuTuong: ganBieuTuong      // gắn lại cho phần trang vẽ sau (ví dụ màn chơi mới)
   };
 
