@@ -477,9 +477,19 @@
       thanh = veThanh();
       document.body.insertBefore(thanh, document.body.firstChild);
       var dangChon = thanh.querySelector('[aria-current="page"]');
-      if (dangChon && dangChon.scrollIntoView) {
-        try { dangChon.scrollIntoView({ block: "nearest", inline: "center" }); } catch (e) {}
-        window.scrollTo(0, 0);
+      if (dangChon) {
+        // Cuộn hàng tab tới góc đang mở (không cuộn trang). Hàng hẹp (điện thoại)
+        // thì đặt tab ở mép trái cho khỏi bị mờ/cắt; hàng rộng thì đặt giữa.
+        var cuonToiTab = function () {
+          try {
+            var hang = dangChon.closest("ul"), o = dangChon.parentNode;
+            var trai = o.offsetLeft - hang.offsetLeft;
+            hang.scrollLeft = hang.clientWidth < 500 ? trai - 4 : trai - (hang.clientWidth - o.offsetWidth) / 2;
+          } catch (e) {}
+        };
+        cuonToiTab();
+        // Phông tải xong làm tab rộng ra: cuộn lại cho đúng.
+        try { if (document.fonts && document.fonts.ready) document.fonts.ready.then(cuonToiTab); } catch (e) {}
       }
     }
     chan = veChan();

@@ -284,6 +284,7 @@ body[data-ttv-nen="don-gian"] .ttv-canh-trang-tri { display: none; }
   top: -100px;
   z-index: 1000;
   padding: 10px 18px;
+  min-height: 44px; display: inline-flex; align-items: center; box-sizing: border-box; /* S5 */
   border-radius: var(--ttv-bo-nut);
   background: var(--ttv-chu);
   color: #FFFFFF;
@@ -529,6 +530,20 @@ body[data-ttv-nen="don-gian"] .ttv-canh-trang-tri { display: none; }
   .ttv-thanh { gap: 8px; padding: 6px 10px; min-height: 56px; }
   .ttv-thanh-logo img { height: 32px; }
   .ttv-thanh-tab a { padding: 6px 10px; font-size: 14px; }
+  /* S6 (29-11-2026): trên điện thoại, hàng tab xuống dòng riêng, rộng hết thanh,
+     để chữ tab không bị cắt sát logo; lướt ngang thì tab dừng đúng mép. */
+  .ttv-thanh { flex-wrap: wrap; row-gap: 2px; }
+  .ttv-thanh-ngon-ngu { margin-left: auto; }
+  .ttv-thanh-tab {
+    order: 3;
+    flex: 1 0 100%;
+    min-width: 0;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 4px;
+    -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 28px), transparent);
+            mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 28px), transparent);
+  }
+  .ttv-thanh-tab li { scroll-snap-align: start; }
 }
 
 /* ---------- Chân trang ---------- */
@@ -542,7 +557,7 @@ body[data-ttv-nen="don-gian"] .ttv-canh-trang-tri { display: none; }
   color: var(--ttv-chu-mo);
 }
 .ttv-chan p { margin: 2px 0; }
-.ttv-chan a { color: var(--ttv-chu-mo); min-height: 24px; }
+.ttv-chan a { color: var(--ttv-chu-mo); display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; } /* S5: link email đủ vùng chạm 44px */
 /* Không làm mờ bằng opacity: --ttv-chu-mo (#5F6670) đạt 5,49:1 trên nền kem và 5,80:1 trên nền trắng. */
 .ttv-ban-quyen { color: var(--ttv-chu-mo); }
 
