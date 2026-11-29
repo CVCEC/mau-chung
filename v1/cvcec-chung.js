@@ -51,9 +51,11 @@
     { id: "vuihoc", ten_vi: "Vui học tiếng Việt", ten_en: "Fun with Vietnamese", ngan_vi: "Vui học", ngan_en: "Fun Vietnamese",
       mo_ta_vi: "Học theo sách Vui học tiếng Việt Quyển 1–2", mo_ta_en: "Interactive lessons from the Vui học tiếng Việt books",
       url: "https://vuihoctiengviet.cvcec.org/", nhom: "lo-trinh", mau: "#6CBF45", mau_dam: "#3B7A1F", mau_nhat: "#E6F5DC", trau: "trau-thumbs-up.png" },
-    { id: "venhaem", ten_vi: "Về Nhà Em", ten_en: "Về Nhà Em – Vietnamese food", ngan_vi: "Về Nhà Em", ngan_en: "Food",
-      mo_ta_vi: "Khám phá món ăn và vào bếp cùng gia đình Việt", mo_ta_en: "Discover Vietnamese food and cook at home",
-      url: "https://venhaem.cvcec.org/", nhom: "lo-trinh", mau: "#F47B3A", mau_dam: "#B5461A", mau_nhat: "#FDE8DC", trau: "trau-cheer.png" },
+    // 29-11-2026 (CVCEC): đổi thành góc Ẩm thực của Làng học tập (học tiếng Việt qua món ăn), tách khỏi Lộ trình 15+.
+    // Giữ id "venhaem" và tên miền để không mất kết quả học đã lưu.
+    { id: "venhaem", ten_vi: "Ẩm thực Việt", ten_en: "Vietnamese Food", ngan_vi: "Ẩm thực", ngan_en: "Food",
+      mo_ta_vi: "Học tiếng Việt qua món ăn: nghe, đọc và vào bếp cùng Trâu Con", mo_ta_en: "Learn Vietnamese through food: listen, read and cook with Trâu Con",
+      url: "https://venhaem.cvcec.org/", mau: "#F47B3A", mau_dam: "#B5461A", mau_nhat: "#FDE8DC", trau: "trau-cheer.png" },
     // ---- Xem công khai ----
     { id: "trienlam", ten_vi: "Triển lãm Em học tiếng Việt", ten_en: "Student Exhibition", ngan_vi: "Triển lãm", ngan_en: "Exhibition",
       mo_ta_vi: "Bài đọc và chữ viết của các bạn nhỏ", mo_ta_en: "Reading and handwriting from our young learners",
