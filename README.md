@@ -43,7 +43,8 @@ phông `--ttv-phong` (Nunito), `--ttv-phong-tieu-de` (Baloo 2), `--ttv-phong-tap
 
 ## JavaScript
 
-- `window.TTV_DANH_SACH` – **nguồn duy nhất** của danh sách góc học (chỉ sửa trong `v1/cvcec-chung.js`). Thứ tự (17-11-2026): các góc của **Làng học tập Trâu Con** (trẻ dưới 15 tuổi) trước, rồi các góc của **Lộ trình theo khung năng lực** (15+, có `nhom: "lo-trinh"`: Vui học, Về Nhà Em), Triển lãm cuối. Thanh tab và trang Học tập của cổng hiện theo thứ tự này.
+- `window.TTV_DANH_SACH` – **nguồn duy nhất** của danh sách góc học (chỉ sửa trong `v1/cvcec-chung.js`). Ba con đường (30-11-2026): mỗi góc có `nhom` – `"chung"` (Luyện nói), `"lang"` (Chơi và học: Tiếng Việt cơ bản), `"lo-trinh"` (Học theo bậc: Vui học, Ngữ pháp), `"van-hoa"` (Văn hoá Việt: 7 góc); Triển lãm không có `nhom`. Thanh tab chỉ hiện các góc cùng nhóm với góc đang mở, cộng thêm Luyện nói (`TTV.gocCungNhom(id, cua)`).
+- `TTV.moSoTay(id)` (30-11-2026) – mở thẻ `#goc-<id>` của Guide book: trong khung của cổng thì gửi `{loai:"cvcec-mo-so-tay", id}` cho cổng, ngoài khung thì chuyển tới `https://vietclass.cvcec.org/guide-book/#goc-<id>`. Trong HTML: `<a href="https://vietclass.cvcec.org/guide-book/#goc-hatca" data-ttv-so-tay="hatca">Sổ tay hướng dẫn</a>`.
 - `window.TTV_BAN_QUYEN` – dòng bản quyền.
 - `window.TTV`: `goc(id)`, `gocHienTai()`, `anh("trau-wave.png")`, `ngonNgu()`, `datNgonNgu("vi"|"en")`, `taoTheGoc(muc)`, `trangTriCanh()`.
 - Sự kiện `document` → `"ttv-ngon-ngu"` (`event.detail.ngonNgu`) khi bé bấm VI/EN.
