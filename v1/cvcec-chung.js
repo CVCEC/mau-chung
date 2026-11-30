@@ -217,10 +217,13 @@
     var nhom = nhomCua(muc);
     if (!nhom) return [muc];
     if (nhom === "chung") {
-      nhom = (cua === "lang" || cua === "lo-trinh" || cua === "van-hoa") ? cua : docCua();
-      if (!nhom) return TTV_DANH_SACH.slice();
+      nhom = (cua === "lang" || cua === "lo-trinh") ? cua : docCua();
+      if (nhom !== "lang" && nhom !== "lo-trinh") nhom = null;
+      if (!nhom) return TTV_DANH_SACH.filter(function (m) { return m.id === muc.id; });
     }
-    return TTV_DANH_SACH.filter(function (m) { return m.id === muc.id || m.nhom === "chung" || (!!m.nhom && m.nhom === nhom); });
+    // Luyện nói (nhom "chung") chỉ đi cùng Làng và Lộ trình; Văn hoá Việt không có Luyện nói (CVCEC 30-11-2026)
+    var coChung = nhom === "lang" || nhom === "lo-trinh";
+    return TTV_DANH_SACH.filter(function (m) { return m.id === muc.id || (coChung && m.nhom === "chung") || (!!m.nhom && m.nhom === nhom); });
   }
 
   // ------------------------------------------------------------------
