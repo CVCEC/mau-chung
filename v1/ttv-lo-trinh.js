@@ -258,7 +258,7 @@
     vuihoc: [
       { ma: "q1-b(0[1-9]|1[0-9]|20)", bac: 0, so_bai: 20, ky_nang: ["nghe", "noi"], doi_tuong: ["5-8", "9-14"] },
       { ma: "q2-b(0[1-9]|1[0-9]|20)", bac: 1, so_bai: 20, ky_nang: ["noi", "doc", "viet"], doi_tuong: ["5-8", "9-14"] },
-      { ma: "cv-b2-[0-9]{2}", bac: 2, so_bai: 1, ky_nang: ["nghe", "noi", "doc", "viet"], doi_tuong: ["nguoi-lon"] },
+      { ma: "cv-b2-[0-9]{2}", bac: 2, so_bai: 10, ky_nang: ["nghe", "noi", "doc", "viet"], doi_tuong: ["nguoi-lon"] },
       { ma: "cv-b3-[0-9]{2}", bac: 3, so_bai: 0, ky_nang: ["nghe", "noi", "doc", "viet"], doi_tuong: ["nguoi-lon"] },
       { ma: "cv-b4-[0-9]{2}", bac: 4, so_bai: 0, ky_nang: ["nghe", "noi", "doc", "viet"], doi_tuong: ["nguoi-lon"] },
       { ma: "cv-b5-[0-9]{2}", bac: 5, so_bai: 0, ky_nang: ["nghe", "noi", "doc", "viet"], doi_tuong: ["nguoi-lon"] },
