@@ -228,7 +228,7 @@
   // NHÃN BÀI: bài nào thuộc bậc nào. Mỗi góc học (id trong TTV_DANH_SACH) một danh sách luật,
   // đọc từ trên xuống, luật đầu tiên khớp được dùng.
   //   ma   : biểu thức chính quy khớp mã bài (cùng mã bài trang gửi qua TTV.ghiKetQua)
-  //   bac  : bậc (0–4)
+  //   bac  : bậc (0–5)
   //   ky_nang : kỹ năng chính
   //   chu_diem: mã chủ điểm (không bắt buộc)
   //   doi_tuong: nhóm hợp nhất (không bắt buộc; bỏ trống là mọi nhóm)
@@ -252,15 +252,20 @@
       { ma: "bai-(138|145)", bac: 3, so_bai: 2, ky_nang: ["doc", "viet"] },
       { ma: "bai-(8[1-9]|9[0-9]|1[0-3][0-9]|14[0-4])", bac: 2, so_bai: 60, ky_nang: ["doc"], chu_diem: "le-tet" }
     ],
-    // Vui học tiếng Việt – Quyển 1 (20 bài), Quyển 2 (20 bài)
+    // Vui học tiếng Việt (30-11-2026, CVCEC duyệt ba con đường): Quyển 1 (20 bài) là Bậc 0, Quyển 2 (20 bài) là Bậc 1;
+    // Bậc 2–5 là "Chương trình CVCEC" (mã cv-b<bậc>-<NN>, ví dụ cv-b2-01). so_bai = số bài thật đang có; nâng khi có bài mới.
+    // Luật có so_bai 0 vẫn để sẵn cho mã bài, không cộng vào tổng (không chia cho 0).
     vuihoc: [
-      { ma: "q1-b(0[1-9]|1[0-9]|20)", bac: 1, so_bai: 20, ky_nang: ["nghe", "noi"], doi_tuong: ["5-8", "9-14"] },
-      { ma: "q2-b0[1-5]", bac: 1, so_bai: 5, ky_nang: ["noi", "doc", "viet"], doi_tuong: ["5-8", "9-14"] },
-      { ma: "q2-b(0[6-9]|1[0-9]|20)", bac: 2, so_bai: 15, ky_nang: ["noi", "doc", "viet"], doi_tuong: ["5-8", "9-14"] },
+      { ma: "q1-b(0[1-9]|1[0-9]|20)", bac: 0, so_bai: 20, ky_nang: ["nghe", "noi"], doi_tuong: ["5-8", "9-14"] },
+      { ma: "q2-b(0[1-9]|1[0-9]|20)", bac: 1, so_bai: 20, ky_nang: ["noi", "doc", "viet"], doi_tuong: ["5-8", "9-14"] },
+      { ma: "cv-b2-[0-9]{2}", bac: 2, so_bai: 1, ky_nang: ["nghe", "noi", "doc", "viet"], doi_tuong: ["nguoi-lon"] },
+      { ma: "cv-b3-[0-9]{2}", bac: 3, so_bai: 0, ky_nang: ["nghe", "noi", "doc", "viet"], doi_tuong: ["nguoi-lon"] },
+      { ma: "cv-b4-[0-9]{2}", bac: 4, so_bai: 0, ky_nang: ["nghe", "noi", "doc", "viet"], doi_tuong: ["nguoi-lon"] },
+      { ma: "cv-b5-[0-9]{2}", bac: 5, so_bai: 0, ky_nang: ["nghe", "noi", "doc", "viet"], doi_tuong: ["nguoi-lon"] },
       // Vui học nâng cao (CVCEC biên soạn, trung-cap/bai-NN/, mã tc-bNN) – thêm 26-11-2026; nâng so_bai khi có bài mới
       { ma: "tc-b01", bac: 3, so_bai: 1, ky_nang: ["nghe", "noi", "doc", "viet"], chu_diem: "le-tet", doi_tuong: ["nguoi-lon"] }
     ],
-    // Ngữ pháp tiếng Việt – 37 bài (bai.html#bai-N); người mới học vào sau khoảng Bậc 2
+    // Ngữ pháp tiếng Việt – 37 bài (bai.html#bai-N): tài liệu tham khảo Bậc 2–4 của Lộ trình (giữ nguyên nhãn bậc)
     nguphap: [
       { ma: "bai-(8|10|11|12|31|32|33)", bac: 2, so_bai: 7, ky_nang: ["noi", "viet"] },
       { ma: "bai-([1-4]|9|13|14|15|18|19|20|22|23|28|29|34|37)", bac: 3, so_bai: 17, ky_nang: ["viet", "noi"] },
@@ -397,7 +402,7 @@
   }
 
   var LO_TRINH = {
-    phienBan: "2026-11-26",
+    phienBan: "2026-11-30",
     doiTuong: DOI_TUONG,
     kyNang: KY_NANG,
     bac: BAC,

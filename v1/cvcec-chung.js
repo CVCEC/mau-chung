@@ -12,51 +12,58 @@
   // NGUỒN DUY NHẤT của danh sách góc học. Chỉ sửa danh sách ở đây.
   // ------------------------------------------------------------------
   var TTV_DANH_SACH = [
-    // THỨ TỰ (17-11-2026, theo chị Trang): Làng học tập Trâu Con cho trẻ dưới 15 tuổi đứng trước, theo thứ tự này;
-    // rồi các góc của "Lộ trình theo khung năng lực" (15+), gắn nhom: "lo-trinh"; Triển lãm (xem công khai) đứng cuối.
-    // baihoc phải đứng trước vanhoa (cùng tên miền, gocHienTai lấy góc đầu tiên).
+    // BA CON ĐƯỜNG (30-11-2026, CVCEC – chị Trang duyệt): mỗi góc có "nhom":
+    //   "chung"    – Luyện nói: chung cho cả hai nhóm tuổi;
+    //   "lang"     – Chơi và học (Làng Trâu Con, dưới 15 tuổi): baihoc;
+    //   "lo-trinh" – Học theo bậc (Lộ trình, từ 15 tuổi): vuihoc, nguphap;
+    //   "van-hoa"  – Văn hoá Việt (mọi người): vanhoa, khobau, hatca, cuocsong, cotich, vietnam, venhaem.
+    // Triển lãm (trienlam) không có nhom: xem công khai, là trang riêng của cổng.
+    // Thứ tự theo ba con đường. baihoc phải đứng trước vanhoa (cùng tên miền, gocHienTai lấy góc đầu tiên).
     // Góc nằm trong cổng vietclass.cvcec.org: "chiDuong" bắt buộc khớp đường dẫn, để các trang khác của cổng không bị coi là góc học
     { id: "luyennoi", ten_vi: "Luyện nói – Luyện thanh", ten_en: "Speaking & Tones", ngan_vi: "Luyện nói", ngan_en: "Speaking",
       mo_ta_vi: "Bảng âm IPA, luyện thanh, từ, câu và nói chuyện cùng Trâu Con", mo_ta_en: "Sound chart (IPA), tones, words, sentences and talking with Trâu Con",
-      url: "https://vietclass.cvcec.org/luyen-noi/", chiDuong: "^/luyen-noi(/|$)",
+      url: "https://vietclass.cvcec.org/luyen-noi/", nhom: "chung", chiDuong: "^/luyen-noi(/|$)",
       mau: "#29B6E8", mau_dam: "#0A6E94", mau_nhat: "#DDF3FB", trau: "trau-pointing.png" },
-    // Hai góc cùng trang baihoc.cvcec.org, phân biệt bằng "phan" (?phan=…) và "duong" (đường dẫn của bài)
+    // ---- Chơi và học (Làng Trâu Con, dưới 15 tuổi) ----
+    // baihoc và vanhoa cùng trang baihoc.cvcec.org, phân biệt bằng "phan" (?phan=…) và "duong" (đường dẫn của bài)
     { id: "baihoc", ten_vi: "Tiếng Việt cơ bản", ten_en: "Basic Vietnamese", ngan_vi: "Tiếng Việt", ngan_en: "Vietnamese",
       mo_ta_vi: "Bảng chữ cái, âm, vần và tập đọc, kèm trò chơi", mo_ta_en: "The alphabet, sounds, rhymes and reading, with games",
-      url: "https://baihoc.cvcec.org/?phan=tieng-viet", phan: "tieng-viet", duong: "^/(bai-0?([1-9]|[1-7][0-9]|80)|on-tap-[0-9]+)(/|$)",
+      url: "https://baihoc.cvcec.org/?phan=tieng-viet", nhom: "lang", phan: "tieng-viet", duong: "^/(bai-0?([1-9]|[1-7][0-9]|80)|on-tap-[0-9]+)(/|$)",
       mau: "#3A86D4", mau_dam: "#1F5FA8", mau_nhat: "#DEEBF9", trau: "trau-thinking.png" },
-    { id: "vanhoa", ten_vi: "Văn hoá truyền thống", ten_en: "Traditional Culture", ngan_vi: "Văn hoá", ngan_en: "Culture",
-      mo_ta_vi: "Lễ Tết, phong tục và đời sống Việt qua bài đọc và trò chơi", mo_ta_en: "Festivals, customs and Vietnamese life through readings and games",
-      url: "https://baihoc.cvcec.org/?phan=van-hoa", phan: "van-hoa", duong: "^/bai-(8[1-9]|9[0-9]|1[0-9][0-9])(/|$)",
-      mau: "#A9774A", mau_dam: "#6F4A26", mau_nhat: "#F4E9DD", trau: "trau-wave.png" },
+    // ---- Học theo bậc (Lộ trình theo khung năng lực, từ 15 tuổi) ----
+    // Vui học: Quyển 1–2 (Bậc 0–1) và Chương trình CVCEC (Bậc 2–5, mã bài cv-b<bậc>-<NN>)
+    { id: "vuihoc", ten_vi: "Vui học tiếng Việt", ten_en: "Fun with Vietnamese", ngan_vi: "Vui học", ngan_en: "Fun Vietnamese",
+      mo_ta_vi: "Quyển 1–2 cho Bậc 0–1, Chương trình CVCEC cho Bậc 2–5", mo_ta_en: "Books 1–2 for Levels 0–1, the CVCEC programme for Levels 2–5",
+      url: "https://vuihoctiengviet.cvcec.org/", nhom: "lo-trinh", mau: "#6CBF45", mau_dam: "#3B7A1F", mau_nhat: "#E6F5DC", trau: "trau-thumbs-up.png" },
+    // Ngữ pháp: tài liệu tham khảo Bậc 2–4 của Lộ trình
     { id: "nguphap", ten_vi: "Ngữ pháp tiếng Việt", ten_en: "Vietnamese Grammar", ngan_vi: "Ngữ pháp", ngan_en: "Grammar",
       mo_ta_vi: "Từ, cụm từ, câu và hội thoại: 37 bài nâng cao", mo_ta_en: "Words, phrases, sentences and conversation: 37 advanced lessons",
-      url: "https://nguphap.cvcec.org/", mau: "#5868D0", mau_dam: "#2F3D96", mau_nhat: "#E6E9FA", trau: "trau-flag.png" },
-    { id: "vietnam", ten_vi: "Khám phá Việt Nam", ten_en: "Explore Vietnam", ngan_vi: "Bản đồ", ngan_en: "Map",
-      mo_ta_vi: "Đi khắp Việt Nam theo bản đồ, sưu tầm sao vàng", mo_ta_en: "Travel Vietnam on the map and collect gold stars",
-      url: "https://vietnam.cvcec.org/", mau: "#22B0A3", mau_dam: "#0B6F66", mau_nhat: "#DDF4F1", trau: "trau-hiking.png" },
-    { id: "hatca", ten_vi: "Hát cùng Trâu Con", ten_en: "Sing with Trâu Con", ngan_vi: "Hát ca", ngan_en: "Songs",
-      mo_ta_vi: "Đồng dao, vè, dân ca và hát ru: đọc theo nhịp, chơi cho nhớ", mo_ta_en: "Chants, folk rhymes, folk songs and lullabies: chant to the beat, play to remember",
-      url: "https://hatca.cvcec.org/", mau: "#BF55A0", mau_dam: "#7E2A6B", mau_nhat: "#F6E4F1", trau: "trau-listening.png" },
+      url: "https://nguphap.cvcec.org/", nhom: "lo-trinh", mau: "#5868D0", mau_dam: "#2F3D96", mau_nhat: "#E6E9FA", trau: "trau-flag.png" },
+    // ---- Văn hoá Việt (mọi người) ----
+    { id: "vanhoa", ten_vi: "Văn hoá truyền thống", ten_en: "Traditional Culture", ngan_vi: "Văn hoá", ngan_en: "Culture",
+      mo_ta_vi: "Lễ Tết, phong tục và đời sống Việt qua bài đọc và trò chơi", mo_ta_en: "Festivals, customs and Vietnamese life through readings and games",
+      url: "https://baihoc.cvcec.org/?phan=van-hoa", nhom: "van-hoa", phan: "van-hoa", duong: "^/bai-(8[1-9]|9[0-9]|1[0-9][0-9])(/|$)",
+      mau: "#A9774A", mau_dam: "#6F4A26", mau_nhat: "#F4E9DD", trau: "trau-wave.png" },
     { id: "khobau", ten_vi: "Kho báu ca dao, tục ngữ", ten_en: "Folk Sayings Treasure", ngan_vi: "Kho báu", ngan_en: "Sayings",
       mo_ta_vi: "Ca dao, tục ngữ, thành ngữ qua trò chơi", mo_ta_en: "Folk verses and proverbs through games",
-      url: "https://khobau.cvcec.org/", mau: "#F5B730", mau_dam: "#8A6200", mau_nhat: "#FDF1D3", trau: "trau-peeking.png" },
-    { id: "cotich", ten_vi: "Truyện cổ tích", ten_en: "Fairy Tales", ngan_vi: "Cổ tích", ngan_en: "Tales",
-      mo_ta_vi: "Đọc truyện cổ tích, chơi trò ôn từ", mo_ta_en: "Read Vietnamese fairy tales and play word games",
-      url: "https://truyencotich.cvcec.org/", mau: "#9B7FE0", mau_dam: "#5B3FB8", mau_nhat: "#ECE6FA", trau: "trau-reading.png" },
+      url: "https://khobau.cvcec.org/", nhom: "van-hoa", mau: "#F5B730", mau_dam: "#8A6200", mau_nhat: "#FDF1D3", trau: "trau-peeking.png" },
+    { id: "hatca", ten_vi: "Hát cùng Trâu Con", ten_en: "Sing with Trâu Con", ngan_vi: "Hát ca", ngan_en: "Songs",
+      mo_ta_vi: "Đồng dao, vè, dân ca và hát ru: đọc theo nhịp, chơi cho nhớ", mo_ta_en: "Chants, folk rhymes, folk songs and lullabies: chant to the beat, play to remember",
+      url: "https://hatca.cvcec.org/", nhom: "van-hoa", mau: "#BF55A0", mau_dam: "#7E2A6B", mau_nhat: "#F6E4F1", trau: "trau-listening.png" },
     { id: "cuocsong", ten_vi: "Bài học cuộc sống", ten_en: "Life Lessons", ngan_vi: "Cuộc sống", ngan_en: "Life Lessons",
       mo_ta_vi: "Thơ Lên Sáu, Lên Tám của Tản Đà: nghe cô Hà giảng, học làm người", mo_ta_en: "Tản Đà's poems Lên Sáu and Lên Tám: listen to cô Hà and learn life lessons",
-      url: "https://cuocsong.cvcec.org/", mau: "#8FA032", mau_dam: "#4E5A14", mau_nhat: "#EFF3DA", trau: "trau-wave.png" },
-    // ---- Lộ trình theo khung năng lực (15+) ----
-    { id: "vuihoc", ten_vi: "Vui học tiếng Việt", ten_en: "Fun with Vietnamese", ngan_vi: "Vui học", ngan_en: "Fun Vietnamese",
-      mo_ta_vi: "Học theo sách Vui học tiếng Việt Quyển 1–2", mo_ta_en: "Interactive lessons from the Vui học tiếng Việt books",
-      url: "https://vuihoctiengviet.cvcec.org/", nhom: "lo-trinh", mau: "#6CBF45", mau_dam: "#3B7A1F", mau_nhat: "#E6F5DC", trau: "trau-thumbs-up.png" },
-    // 29-11-2026 (CVCEC): đổi thành góc Ẩm thực của Làng học tập (học tiếng Việt qua món ăn), tách khỏi Lộ trình 15+.
-    // Giữ id "venhaem" và tên miền để không mất kết quả học đã lưu.
+      url: "https://cuocsong.cvcec.org/", nhom: "van-hoa", mau: "#8FA032", mau_dam: "#4E5A14", mau_nhat: "#EFF3DA", trau: "trau-wave.png" },
+    { id: "cotich", ten_vi: "Truyện cổ tích", ten_en: "Fairy Tales", ngan_vi: "Cổ tích", ngan_en: "Tales",
+      mo_ta_vi: "Đọc truyện cổ tích, chơi trò ôn từ", mo_ta_en: "Read Vietnamese fairy tales and play word games",
+      url: "https://truyencotich.cvcec.org/", nhom: "van-hoa", mau: "#9B7FE0", mau_dam: "#5B3FB8", mau_nhat: "#ECE6FA", trau: "trau-reading.png" },
+    { id: "vietnam", ten_vi: "Khám phá Việt Nam", ten_en: "Explore Vietnam", ngan_vi: "Bản đồ", ngan_en: "Map",
+      mo_ta_vi: "Đi khắp Việt Nam theo bản đồ, sưu tầm sao vàng", mo_ta_en: "Travel Vietnam on the map and collect gold stars",
+      url: "https://vietnam.cvcec.org/", nhom: "van-hoa", mau: "#22B0A3", mau_dam: "#0B6F66", mau_nhat: "#DDF4F1", trau: "trau-hiking.png" },
+    // 29-11-2026 (CVCEC): góc Ẩm thực (học tiếng Việt qua món ăn). Giữ id "venhaem" và tên miền để không mất kết quả học đã lưu.
     { id: "venhaem", ten_vi: "Ẩm thực Việt", ten_en: "Vietnamese Food", ngan_vi: "Ẩm thực", ngan_en: "Food",
       mo_ta_vi: "Học tiếng Việt qua món ăn: nghe, đọc và vào bếp cùng Trâu Con", mo_ta_en: "Learn Vietnamese through food: listen, read and cook with Trâu Con",
-      url: "https://venhaem.cvcec.org/", mau: "#F47B3A", mau_dam: "#B5461A", mau_nhat: "#FDE8DC", trau: "trau-cheer.png" },
-    // ---- Xem công khai ----
+      url: "https://venhaem.cvcec.org/", nhom: "van-hoa", mau: "#F47B3A", mau_dam: "#B5461A", mau_nhat: "#FDE8DC", trau: "trau-cheer.png" },
+    // ---- Xem công khai (trang riêng /trien-lam/ của cổng) ----
     { id: "trienlam", ten_vi: "Triển lãm Em học tiếng Việt", ten_en: "Student Exhibition", ngan_vi: "Triển lãm", ngan_en: "Exhibition",
       mo_ta_vi: "Bài đọc và chữ viết của các bạn nhỏ", mo_ta_en: "Reading and handwriting from our young learners",
       url: "https://trienlam.cvcec.org/", mau: "#EE6F9C", mau_dam: "#B0305E", mau_nhat: "#FCE3EC", trau: "trau-listening.png" }
@@ -189,6 +196,57 @@
 
   var thanh = null, chan = null;
 
+  // ------------------------------------------------------------------
+  // BA CON ĐƯỜNG (30-11-2026): các góc cùng một con đường với góc "id", cộng thêm Luyện nói (nhom "chung").
+  //   - id không có (trang không phải góc học): mọi góc như trước.
+  //   - Góc không có nhom (Triển lãm): tab riêng, thanh tab chỉ có chính nó (CVCEC 30-11-2026); không vào nhóm nào.
+  //   - Luyện nói (nhom "chung"): theo cửa người học vào gần nhất ("cua": "lang" | "lo-trinh" | "van-hoa");
+  //     không truyền thì đọc sessionStorage "cvcec-cua" của cổng (cùng tên miền với Luyện nói); chưa có thì mọi góc.
+  // TTV.gocCungNhom(id, cua) trả mảng theo đúng thứ tự của TTV_DANH_SACH.
+  // ------------------------------------------------------------------
+  var KHOA_CUA = "cvcec-cua"; // sessionStorage của cổng; bộ mẫu chỉ đọc, không ghi
+  function nhomCua(m) { return (m && m.nhom) || ""; }
+  function docCua() {
+    try { var v = window.sessionStorage.getItem(KHOA_CUA); if (v === "lang" || v === "lo-trinh" || v === "van-hoa") return v; } catch (e) {}
+    return null;
+  }
+  function gocCungNhom(id, cua) {
+    var muc = null;
+    for (var i = 0; i < TTV_DANH_SACH.length; i++) if (TTV_DANH_SACH[i].id === id) muc = TTV_DANH_SACH[i];
+    if (!muc) return TTV_DANH_SACH.slice();
+    var nhom = nhomCua(muc);
+    if (!nhom) return [muc];
+    if (nhom === "chung") {
+      nhom = (cua === "lang" || cua === "lo-trinh" || cua === "van-hoa") ? cua : docCua();
+      if (!nhom) return TTV_DANH_SACH.slice();
+    }
+    return TTV_DANH_SACH.filter(function (m) { return m.id === muc.id || m.nhom === "chung" || (!!m.nhom && m.nhom === nhom); });
+  }
+
+  // ------------------------------------------------------------------
+  // SỔ TAY HƯỚNG DẪN (30-11-2026): TTV.moSoTay(id) mở thẻ #goc-<id> trong Guide book của cổng.
+  //   - Trong khung của cổng: gửi {loai:"cvcec-mo-so-tay", id} cho cổng (chỉ tới vietclass.cvcec.org); cổng chuyển trang.
+  //   - Không nằm trong khung: chuyển tới https://vietclass.cvcec.org/guide-book/#goc-<id> (cùng tab).
+  // Mọi phần tử có [data-ttv-so-tay="<id>"] bấm vào là gọi TTV.moSoTay(id). Không dùng window.top.
+  // ------------------------------------------------------------------
+  function moSoTay(id) {
+    if (id == null || id === "") { var g = gocHienTai(); id = g ? g.id : ""; }
+    id = maSach(id, 40);
+    if (trongKhung) {
+      try { window.parent.postMessage({ loai: "cvcec-mo-so-tay", id: id }, CONG); } catch (e) {}
+      return;
+    }
+    location.href = CONG + "/guide-book/" + (id ? "#goc-" + id : "");
+  }
+  function ngheSoTay() {
+    document.addEventListener("click", function (e) {
+      var el = e.target && e.target.closest ? e.target.closest("[data-ttv-so-tay]") : null;
+      if (!el) return;
+      e.preventDefault();
+      moSoTay(el.getAttribute("data-ttv-so-tay"));
+    });
+  }
+
   function veThanh() {
     var hienTai = gocHienTai();
     var nav = tao("nav", "ttv-thanh");
@@ -203,7 +261,8 @@
     nav.appendChild(logo);
 
     var ul = tao("ul", "ttv-thanh-tab");
-    TTV_DANH_SACH.forEach(function (muc) {
+    // Ba con đường (30-11-2026): chỉ hiện các góc cùng nhóm với góc đang mở, cộng thêm Luyện nói
+    gocCungNhom(hienTai ? hienTai.id : null).forEach(function (muc) {
       var li = tao("li");
       var a = tao("a");
       a.href = muc.url;
@@ -266,7 +325,10 @@
       thanh.querySelector(".ttv-thanh-ngon-ngu").setAttribute("aria-label", c.ngonNgu);
       var tabs = thanh.querySelectorAll(".ttv-thanh-tab a");
       for (var i = 0; i < tabs.length; i++) {
-        var muc = TTV_DANH_SACH[i];
+        // Thanh đã lọc theo nhóm: tìm góc theo data-ttv-goc, không theo vị trí
+        var idTab = tabs[i].getAttribute("data-ttv-goc"), muc = null;
+        for (var t = 0; t < TTV_DANH_SACH.length; t++) if (TTV_DANH_SACH[t].id === idTab) { muc = TTV_DANH_SACH[t]; break; }
+        if (!muc) continue;
         tabs[i].querySelector(".ttv-tab-chu").textContent = ngonNgu === "en" ? muc.ngan_en : muc.ngan_vi;
         tabs[i].title = ngonNgu === "en" ? muc.ten_en : muc.ten_vi;
       }
@@ -468,6 +530,7 @@
 
   function khoiDong() {
     ngheNgonNguCong();
+    ngheSoTay();
     var hienTai = gocHienTai();
     if (hienTai) ganMauGoc(document.documentElement, hienTai);
 
@@ -820,6 +883,8 @@
     ngonNgu: function () { return ngonNgu; },
     datNgonNgu: datNgonNgu,
     taoTheGoc: taoTheGoc,
+    gocCungNhom: gocCungNhom,   // TTV.gocCungNhom(id, cua) – ba con đường (30-11-2026)
+    moSoTay: moSoTay,           // TTV.moSoTay(id) – mở thẻ #goc-<id> của Guide book
     // Học thử: góc học một trang gọi trước khi mở một bài. Trả false (và mời đăng nhập) nếu khách mở bài khác bài thử.
     cheDoHoc: function () { return cheDoHoc; },
     // Đường tới trang đăng nhập (ky = true: mở thẳng phần Đăng ký), xong thì quay về góc học này trên cổng

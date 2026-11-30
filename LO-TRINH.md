@@ -17,6 +17,8 @@ Lộ trình đối chiếu với Khung năng lực tiếng Việt dùng cho ngư
 | Lên phố | 4 | Trung cấp | Văn bản phức tạp, trừu tượng; so sánh, lập luận |
 | Văn Miếu | 5 | Cao cấp (thêm 26-11-2026) | Văn bản dài, khó, hàm ý; nói trôi chảy trong học tập, công việc; viết chặt chẽ, đúng văn phong |
 
+> **Cập nhật 30-11-2026 (CVCEC – chị Trang duyệt "ba con đường"):** Chơi và học (Làng, dưới 15 tuổi: Luyện nói, Tiếng Việt cơ bản) · Học theo bậc (Lộ trình, từ 15 tuổi: Luyện nói, Vui học tiếng Việt, Ngữ pháp – tham khảo Bậc 2–4) · Văn hoá Việt (mọi người: Văn hoá truyền thống, Kho báu, Hát ca, Bài học cuộc sống, Cổ tích, Khám phá Việt Nam, Ẩm thực Việt). Vui học: Quyển 1 là Bậc 0, Quyển 2 là Bậc 1; Bậc 2–5 là "Chương trình CVCEC" (mã bài `cv-b<bậc>-<NN>`, ví dụ `cv-b2-01`). `nhom` của từng góc trong `TTV_DANH_SACH`: `chung`, `lang`, `lo-trinh`, `van-hoa`.
+
 Lộ trình 15+ chỉ gồm Vui học tiếng Việt và các bài CVCEC phát triển mới (ngữ pháp, viết văn, viết thơ vè, luyện nghe) đến Bậc 5; không trộn bài của các góc Làng học tập (CVCEC nhắc 26-11-2026). Bài mới: soạn mẫu, duyệt rồi mới làm tiếp. Nhãn bậc của các góc Làng bên dưới chỉ để tham khảo nội bộ, không hiện ở tab Lộ trình.
 
 Mỗi bậc có câu "Mình làm được…" cho 4 kỹ năng Nghe, Nói, Đọc, Viết (VI/EN). Nhóm người học dùng chung mã với tab Hoạt động của cổng: `5-8`, `9-14`, `nguoi-lon`.
@@ -29,7 +31,7 @@ Bài được gắn nhãn theo **độ khó ngôn ngữ** (độ dài văn bản
 |---|---|---|---|---|---|
 | Tiếng Việt cơ bản | Bài 1–70, Ôn tập 1–2 | Ôn tập 3–12 | Bài 71–80 | | |
 | Văn hoá truyền thống | | Bài 142–143 (ôn phát âm) | Bài 81–141, 144 | Bài 138, 145 | |
-| Vui học tiếng Việt | | Quyển 1, Quyển 2 bài 1–5 | Quyển 2 bài 6–20 | | |
+| Vui học tiếng Việt (30-11-2026) | Quyển 1 | Quyển 2 | Chương trình CVCEC `cv-b2-NN` (1 bài) | `cv-b3-NN`, Nâng cao `tc-b01` | `cv-b4-NN` (Bậc 5: `cv-b5-NN`) |
 | Ngữ pháp | | | 7 bài | 17 bài | 13 bài |
 | Kho báu ca dao | | | 5 thành ngữ so sánh | 42 câu | 13 câu ca dao |
 | Truyện cổ tích | | | | 25 truyện | 5 truyền thuyết |
@@ -47,7 +49,7 @@ Tổng số bài có ghi kết quả: Bậc 0: 72 · Bậc 1: 52 · Bậc 2: 131
 
 ## Mã bài khi ghi kết quả (`TTV.ghiKetQua`)
 
-Chữ thường, không dấu, nối bằng gạch: `bai-12`, `on-tap-3` (baihoc, vanhoa) · `q1-b01` (vuihoc) · `bai-12` (nguphap) · `tn08`, `tg03`, `cd10` (khobau) · `t05` (cotich) · mã bài (hatca) · `lensau-3`, `lentam-12` (cuocsong) · mã trạm (vietnam) · mã món (venhaem).
+Chữ thường, không dấu, nối bằng gạch: `bai-12`, `on-tap-3` (baihoc, vanhoa) · `q1-b01`, `cv-b2-01` (vuihoc) · `bai-12` (nguphap) · `tn08`, `tg03`, `cd10` (khobau) · `t05` (cotich) · mã bài (hatca) · `lensau-3`, `lentam-12` (cuocsong) · mã trạm (vietnam) · mã món (venhaem).
 
 Từ 17-11-2026, 10 góc đã gọi `TTV.ghiKetQua`: baihoc, vanhoa, vuihoc, nguphap, khobau, cotich, hatca, cuocsong, vietnam, venhaem. Luyện nói chạy trên máy nên không gửi. Mã `hoatDong` của từng góc ghi trong CLAUDE.md / README của kho đó.
 
