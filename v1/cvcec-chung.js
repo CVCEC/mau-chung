@@ -324,7 +324,10 @@
       thanh.querySelector(".ttv-thanh-ngon-ngu").setAttribute("aria-label", c.ngonNgu);
       var tabs = thanh.querySelectorAll(".ttv-thanh-tab a");
       for (var i = 0; i < tabs.length; i++) {
-        var muc = TTV_DANH_SACH[i];
+        // Thanh đã lọc theo nhóm: tìm góc theo data-ttv-goc, không theo vị trí
+        var idTab = tabs[i].getAttribute("data-ttv-goc"), muc = null;
+        for (var t = 0; t < TTV_DANH_SACH.length; t++) if (TTV_DANH_SACH[t].id === idTab) { muc = TTV_DANH_SACH[t]; break; }
+        if (!muc) continue;
         tabs[i].querySelector(".ttv-tab-chu").textContent = ngonNgu === "en" ? muc.ngan_en : muc.ngan_vi;
         tabs[i].title = ngonNgu === "en" ? muc.ten_en : muc.ten_vi;
       }
