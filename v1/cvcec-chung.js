@@ -199,13 +199,13 @@
   // ------------------------------------------------------------------
   // BA CON ĐƯỜNG (30-11-2026): các góc cùng một con đường với góc "id", cộng thêm Luyện nói (nhom "chung").
   //   - id không có (trang không phải góc học): mọi góc như trước.
-  //   - Góc không có nhom (Triển lãm): đi cùng nhóm "van-hoa" (thẻ Triển lãm nằm ở trang Văn hoá Việt).
+  //   - Góc không có nhom (Triển lãm): tab riêng, thanh tab chỉ có chính nó (CVCEC 30-11-2026); không vào nhóm nào.
   //   - Luyện nói (nhom "chung"): theo cửa người học vào gần nhất ("cua": "lang" | "lo-trinh" | "van-hoa");
   //     không truyền thì đọc sessionStorage "cvcec-cua" của cổng (cùng tên miền với Luyện nói); chưa có thì mọi góc.
   // TTV.gocCungNhom(id, cua) trả mảng theo đúng thứ tự của TTV_DANH_SACH.
   // ------------------------------------------------------------------
   var KHOA_CUA = "cvcec-cua"; // sessionStorage của cổng; bộ mẫu chỉ đọc, không ghi
-  function nhomCua(m) { return (m && m.nhom) || "van-hoa"; }
+  function nhomCua(m) { return (m && m.nhom) || ""; }
   function docCua() {
     try { var v = window.sessionStorage.getItem(KHOA_CUA); if (v === "lang" || v === "lo-trinh" || v === "van-hoa") return v; } catch (e) {}
     return null;
@@ -215,11 +215,12 @@
     for (var i = 0; i < TTV_DANH_SACH.length; i++) if (TTV_DANH_SACH[i].id === id) muc = TTV_DANH_SACH[i];
     if (!muc) return TTV_DANH_SACH.slice();
     var nhom = nhomCua(muc);
+    if (!nhom) return [muc];
     if (nhom === "chung") {
       nhom = (cua === "lang" || cua === "lo-trinh" || cua === "van-hoa") ? cua : docCua();
       if (!nhom) return TTV_DANH_SACH.slice();
     }
-    return TTV_DANH_SACH.filter(function (m) { return m.id === muc.id || m.nhom === "chung" || nhomCua(m) === nhom; });
+    return TTV_DANH_SACH.filter(function (m) { return m.id === muc.id || m.nhom === "chung" || (!!m.nhom && m.nhom === nhom); });
   }
 
   // ------------------------------------------------------------------
