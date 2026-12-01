@@ -241,12 +241,39 @@
     }
     location.href = CONG + "/guide-book/" + (id ? "#goc-" + id : "");
   }
+  // ------------------------------------------------------------------
+  // HƯỚNG DẪN (01-12-2026, bình duyệt Đợt A–B): TTV.moHuongDan(the) mở MỘT THẺ BẤT KỲ của Guide book,
+  // ví dụ "xep-cau" (thẻ trò chơi) hay "cach-choi" (chương). Dùng cho nút "?" trong bài.
+  //   - Trong khung của cổng: gửi {loai:"cvcec-mo-so-tay", the} cho cổng (chỉ tới vietclass.cvcec.org);
+  //     cổng nhận d.the và chuyển tới /guide-book/#<the>.
+  //   - Không nằm trong khung: chuyển tới https://vietclass.cvcec.org/guide-book/#<the> (cùng tab).
+  //   - the chỉ gồm a-z, 0-9, "-" (1–40 ký tự); sai thì mở trang đầu Guide book.
+  // Trong HTML: <button type="button" data-ttv-huong-dan="xep-cau">?</button> (hoặc <a href="…" data-ttv-huong-dan="…">
+  // để còn đường dự phòng khi chưa nạp bộ mẫu). Không dùng window.top.
+  // ------------------------------------------------------------------
+  function moHuongDan(the) {
+    the = String(the == null ? "" : the).trim().toLowerCase();
+    if (!/^[a-z0-9-]{1,40}$/.test(the)) the = "";
+    if (trongKhung) {
+      try { window.parent.postMessage({ loai: "cvcec-mo-so-tay", the: the }, CONG); } catch (e) {}
+      return;
+    }
+    location.href = CONG + "/guide-book/" + (the ? "#" + the : "");
+  }
   function ngheSoTay() {
     document.addEventListener("click", function (e) {
-      var el = e.target && e.target.closest ? e.target.closest("[data-ttv-so-tay]") : null;
-      if (!el) return;
-      e.preventDefault();
-      moSoTay(el.getAttribute("data-ttv-so-tay"));
+      if (!e.target || !e.target.closest) return;
+      var el = e.target.closest("[data-ttv-so-tay]");
+      if (el) {
+        e.preventDefault();
+        moSoTay(el.getAttribute("data-ttv-so-tay"));
+        return;
+      }
+      el = e.target.closest("[data-ttv-huong-dan]");
+      if (el) {
+        e.preventDefault();
+        moHuongDan(el.getAttribute("data-ttv-huong-dan"));
+      }
     });
   }
 
@@ -888,6 +915,7 @@
     taoTheGoc: taoTheGoc,
     gocCungNhom: gocCungNhom,   // TTV.gocCungNhom(id, cua) – ba con đường (30-11-2026)
     moSoTay: moSoTay,           // TTV.moSoTay(id) – mở thẻ #goc-<id> của Guide book
+    moHuongDan: moHuongDan,     // TTV.moHuongDan(the) – mở thẻ #<the> bất kỳ của Guide book (01-12-2026)
     // Học thử: góc học một trang gọi trước khi mở một bài. Trả false (và mời đăng nhập) nếu khách mở bài khác bài thử.
     cheDoHoc: function () { return cheDoHoc; },
     // Đường tới trang đăng nhập (ky = true: mở thẳng phần Đăng ký), xong thì quay về góc học này trên cổng

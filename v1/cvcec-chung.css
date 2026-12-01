@@ -554,12 +554,14 @@ body[data-ttv-nen="don-gian"] .ttv-canh-trang-tri { display: none; }
   font-family: var(--ttv-phong);
   font-size: 13px;
   line-height: 1.5;
-  color: var(--ttv-chu-mo);
+  color: var(--ttv-chu-phu);
 }
 .ttv-chan p { margin: 2px 0; }
-.ttv-chan a { color: var(--ttv-chu-mo); display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; } /* S5: link email đủ vùng chạm 44px */
-/* Không làm mờ bằng opacity: --ttv-chu-mo (#5F6670) đạt 5,49:1 trên nền kem và 5,80:1 trên nền trắng. */
-.ttv-ban-quyen { color: var(--ttv-chu-mo); }
+.ttv-chan a { color: var(--ttv-chu-phu); display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; } /* S5: link email đủ vùng chạm 44px */
+/* Không làm mờ bằng opacity. Chân trang hay nằm trên nền trời của .ttv-trang (--ttv-troi): --ttv-chu-mo chỉ đạt 4,34:1
+   ở đó (bình duyệt 01-12-2026, góc Hát ca, Ngữ pháp, Cuộc sống), nên chân trang dùng --ttv-chu-phu:
+   5,48:1 trên nền trời, 6,93:1 trên nền kem. Dòng bản quyền vẫn là chữ phụ, nhỏ (13px), nhạt hơn --ttv-chu. */
+.ttv-ban-quyen { color: var(--ttv-chu-phu); }
 
 /* ---------- Thẻ góc học (dựng bằng TTV.taoTheGoc) ---------- */
 .ttv-the-goc {

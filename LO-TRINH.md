@@ -21,7 +21,7 @@ Lộ trình đối chiếu với Khung năng lực tiếng Việt dùng cho ngư
 
 Lộ trình 15+ chỉ gồm Vui học tiếng Việt và các bài CVCEC phát triển mới (ngữ pháp, viết văn, viết thơ vè, luyện nghe) đến Bậc 5; không trộn bài của các góc Làng học tập (CVCEC nhắc 26-11-2026). Bài mới: soạn mẫu, duyệt rồi mới làm tiếp. Nhãn bậc của các góc Làng bên dưới chỉ để tham khảo nội bộ, không hiện ở tab Lộ trình.
 
-Mỗi bậc có câu "Mình làm được…" cho 4 kỹ năng Nghe, Nói, Đọc, Viết (VI/EN). Nhóm người học dùng chung mã với tab Hoạt động của cổng: `5-8`, `9-14`, `nguoi-lon`.
+Mỗi bậc có câu "Tôi làm được…" (`lam_duoc`) cho 4 kỹ năng Nghe, Nói, Đọc, Viết (VI/EN); từ 01-12-2026 xưng "Tôi" vì chỉ người học từ 15 tuổi thấy (Làng không hiện bậc). Nhóm người học dùng chung mã với tab Hoạt động của cổng: `5-8`, `9-14`, `nguoi-lon`.
 
 ## Bài của các góc học theo bậc (gắn nhãn 17-11-2026)
 
@@ -44,7 +44,7 @@ Bài được gắn nhãn theo **độ khó ngôn ngữ** (độ dài văn bản
 Tổng số bài có ghi kết quả: Bậc 0: 72 · Bậc 1: 52 · Bậc 2: 131 · Bậc 3: 118 · Bậc 4: 63 (không tính Luyện nói, vì góc này chạy trên máy, không gửi kết quả).
 
 **Chỗ còn mỏng:**
-- Bậc 1 có ít bài nghe – nói thật sự cho người lớn. Vui học thiên về trẻ em.
+- Bậc 1 có ít bài nghe – nói thật sự cho người lớn. Vui học Quyển 1–2 dùng cho Bậc 0–1 của Lộ trình 15+ (`doi_tuong: ["nguoi-lon"]`, sửa 01-12-2026).
 - Bậc 4 chủ yếu là văn học và ngữ pháp lý thuyết, chưa có bài đời sống, xã hội.
 
 ## Mã bài khi ghi kết quả (`TTV.ghiKetQua`)
