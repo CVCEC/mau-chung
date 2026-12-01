@@ -45,6 +45,7 @@ phông `--ttv-phong` (Nunito), `--ttv-phong-tieu-de` (Baloo 2), `--ttv-phong-tap
 
 - `window.TTV_DANH_SACH` – **nguồn duy nhất** của danh sách góc học (chỉ sửa trong `v1/cvcec-chung.js`). Ba con đường (30-11-2026): mỗi góc có `nhom` – `"chung"` (Luyện nói), `"lang"` (Chơi và học: Tiếng Việt cơ bản), `"lo-trinh"` (Học theo bậc: Vui học, Ngữ pháp), `"van-hoa"` (Văn hoá Việt: 7 góc); Triển lãm không có `nhom`. Thanh tab chỉ hiện các góc cùng nhóm với góc đang mở, cộng thêm Luyện nói (`TTV.gocCungNhom(id, cua)`).
 - `TTV.moSoTay(id)` (30-11-2026) – mở thẻ `#goc-<id>` của Guide book: trong khung của cổng thì gửi `{loai:"cvcec-mo-so-tay", id}` cho cổng, ngoài khung thì chuyển tới `https://vietclass.cvcec.org/guide-book/#goc-<id>`. Trong HTML: `<a href="https://vietclass.cvcec.org/guide-book/#goc-hatca" data-ttv-so-tay="hatca">Sổ tay hướng dẫn</a>`.
+- `TTV.moHuongDan(the)` (01-12-2026) – mở thẻ `#<the>` bất kỳ của Guide book (ví dụ `"xep-cau"`, `"cach-choi"`); `the` chỉ gồm a-z, 0-9, `-` (tối đa 40 ký tự). Trong khung của cổng thì gửi `{loai:"cvcec-mo-so-tay", the}` cho cổng, ngoài khung thì chuyển tới `https://vietclass.cvcec.org/guide-book/#<the>` (cùng tab). Trong HTML: `<a href="https://vietclass.cvcec.org/guide-book/#xep-cau" data-ttv-huong-dan="xep-cau">?</a>` (href là đường dự phòng khi chưa nạp bộ mẫu).
 - `window.TTV_BAN_QUYEN` – dòng bản quyền.
 - `window.TTV`: `goc(id)`, `gocHienTai()`, `anh("trau-wave.png")`, `ngonNgu()`, `datNgonNgu("vi"|"en")`, `taoTheGoc(muc)`, `trangTriCanh()`.
 - Sự kiện `document` → `"ttv-ngon-ngu"` (`event.detail.ngonNgu`) khi bé bấm VI/EN.
@@ -102,7 +103,7 @@ Mã không hợp lệ bị bỏ qua; thiếu `cau` thì cổng vẫn ghi lượt
 
 ## Lộ trình học (từ 17-11-2026)
 
-`<script src="https://mau.cvcec.org/v1/ttv-lo-trinh.js" defer></script>` → `window.TTV_LO_TRINH`: các bậc (0–4), câu "Mình làm được…", chủ điểm, nhãn bậc của từng bài, `nhanCuaBai(goc, maBai)`, `soBaiTheoBac()`. Tóm tắt: [`LO-TRINH.md`](LO-TRINH.md).
+`<script src="https://mau.cvcec.org/v1/ttv-lo-trinh.js" defer></script>` → `window.TTV_LO_TRINH`: các bậc (0–5), câu "Tôi làm được…" (lam_duoc, cho người học 15+), chủ điểm, nhãn bậc của từng bài, `nhanCuaBai(goc, maBai)`, `soBaiTheoBac()`. Tóm tắt: [`LO-TRINH.md`](LO-TRINH.md).
 
 ## Góc học nằm trong cổng (từ 16-11-2026)
 
