@@ -32,6 +32,7 @@ Chữ `--ttv-chu`, `--ttv-chu-phu` · nút chính `--ttv-chinh`, `--ttv-chinh-da
 nền `--ttv-nen`, `--ttv-troi`, `--ttv-the`, `--ttv-vien`, `--ttv-kem-rom` · ruộng `--ttv-lua-sang`, `--ttv-lua`, `--ttv-lua-dam` ·
 phản hồi `--ttv-dung`, `--ttv-dung-nen`, `--ttv-sai`, `--ttv-sai-nen` · `--ttv-bo-goc`, `--ttv-bo-nut` ·
 phông `--ttv-phong` (Nunito), `--ttv-phong-tieu-de` (Baloo 2), `--ttv-phong-tap-doc` (Andika).
+Phông tự lưu ở `v1/phong/` (woff2, latin + vietnamese, giấy phép OFL trong `v1/phong/OFL.txt`); từ 03-12-2026 bộ mẫu không còn tải Google Fonts. Góc học không cần tự gọi Google Fonts nữa.
 
 **Tương phản:** chữ trắng CHỈ trên đỏ son, xanh mực, đỏ lá phong và màu đậm của góc học. Màu gốc và màu nhạt của góc học chỉ làm dải màu, nền thẻ, biểu tượng; chữ trên đó là `--ttv-chu`. Bảng tỉ lệ đầy đủ có ở trang xem thử.
 
