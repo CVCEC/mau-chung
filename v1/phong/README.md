@@ -7,7 +7,7 @@ Từ 03-12-2026, `v1/cvcec-chung.css` khai báo phông bằng `@font-face` trỏ
 | `andika-400-latin.woff2`, `andika-400-vietnamese.woff2` | Andika | 400 | latin, vietnamese |
 | `andika-700-latin.woff2`, `andika-700-vietnamese.woff2` | Andika | 700 | latin, vietnamese |
 | `baloo2-latin.woff2`, `baloo2-vietnamese.woff2` | Baloo 2 (phông biến thiên) | 500–800 | latin, vietnamese |
-| `nunito-latin.woff2`, `nunito-vietnamese.woff2` | Nunito (phông biến thiên) | 400–800 | latin, vietnamese |
+| `nunito-latin.woff2`, `nunito-vietnamese.woff2` | Nunito (phông biến thiên) | 400–1000 (khai báo; tệp có trục 200–1000) | latin, vietnamese |
 
 - Nguồn: nguyên tệp woff2 do Google Fonts phát hành (bản tải ngày 03-12-2026), không sửa. Mỗi bộ chữ có `unicode-range` như Google Fonts, nên trang chỉ tải phần cần.
 - Giấy phép: SIL Open Font License 1.1, toàn văn và bản quyền của từng phông ở `OFL.txt`. Được dùng, nhúng và phân phối lại miễn phí, kể cả cho dự án phi lợi nhuận; không bán riêng tệp phông.
