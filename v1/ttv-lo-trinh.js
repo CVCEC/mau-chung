@@ -307,12 +307,14 @@
     venhaem: [
       { ma: "[a-z-]+", bac: 2, so_bai: 8, ky_nang: ["nghe", "noi", "doc"], chu_diem: "mon-an" }
     ],
-    // Luyện nói – Luyện thanh (cổng): chạy trên máy, không gửi kết quả; nhãn dùng để xếp chủ đề vào lộ trình
+    // Luyện nói (cổng). Từ 03-12-2026 góc gửi kết quả: mã "b<bậc>-<chủ đề>" khi vào từ Lộ trình 15+ (tính vào tiến độ theo bậc),
+    // "lang-<chủ đề>" khi vào từ Làng (không gắn nhãn bậc, không tính cho 15+). Luyện thanh, Bảng âm chạy trên máy, không gửi (so_bai 0).
     luyennoi: [
-      { ma: "luyen-thanh|bang-am", bac: 0, so_bai: 2, ky_nang: ["nghe", "noi"], chu_diem: "am-chu-thanh" },
-      { ma: "co-the-em|mau-sac|dem-so|do-choi|qua-ngon|cam-xuc|chao-hoi|gia-dinh|o-truong|con-vat", bac: 1, so_bai: 10, ky_nang: ["noi"] },
-      { ma: "do-an|thoi-tiet|so-thich|mot-ngay-cua-em|di-cho|ky-nghi-he", bac: 2, so_bai: 6, ky_nang: ["noi"] },
-      { ma: "[a-z-]+", bac: 3, so_bai: 8, ky_nang: ["noi"] }
+      { ma: "luyen-thanh|bang-am", bac: 0, so_bai: 0, ky_nang: ["nghe", "noi"], chu_diem: "am-chu-thanh" },
+      { ma: "b0-nghe-[a-z-]+", bac: 0, so_bai: 3, ky_nang: ["nghe"], chu_diem: "am-chu-thanh", doi_tuong: "nguoi-lon" },
+      { ma: "b0-[a-z0-9-]+", bac: 0, so_bai: 2, ky_nang: ["noi"], doi_tuong: "nguoi-lon" },
+      { ma: "b1-[a-z0-9-]+", bac: 1, so_bai: 2, ky_nang: ["noi"], doi_tuong: "nguoi-lon" },
+      { ma: "b2-[a-z0-9-]+", bac: 2, so_bai: 2, ky_nang: ["noi"], doi_tuong: "nguoi-lon" }
     ]
   };
 
@@ -347,7 +349,8 @@
   }
 
   // Góc chạy hoàn toàn trên máy, không gửi kết quả: không tính vào tổng số bài của tiến độ
-  var KHONG_GHI_KET_QUA = ["luyennoi"];
+  // (Luyện nói gửi kết quả từ 03-12-2026 nên đã bỏ khỏi danh sách.)
+  var KHONG_GHI_KET_QUA = [];
 
   // Tổng số bài đã gắn nhãn của mỗi bậc: { 0: n, 1: n, … } (cả nền tảng, hoặc một góc)
   function soBaiTheoBac(goc) {
