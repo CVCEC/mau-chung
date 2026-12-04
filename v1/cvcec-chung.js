@@ -690,15 +690,26 @@
     if (amDangPhat) { try { amDangPhat.pause(); } catch (e) {} amDangPhat = null; }
   }
   // Giọng máy tiếng Anh (lời hướng dẫn, giải nghĩa cho người mới học). Không có thì im lặng, không báo.
+  // Chọn giọng NỮ, rõ, tự nhiên (CVCEC 04-12-2026: trước đây máy Apple chọn trúng giọng "Albert" – giọng vui,
+  // khàn, nghe như bị bóp nghẹt – vì đó là giọng en-US đầu tiên trong danh sách). Bỏ các giọng vui/hiệu ứng.
+  var GIONG_ANH_TOT = ["Samantha", "Ava", "Allison", "Susan", "Zoe", "Karen", "Moira", "Tessa", "Serena", "Kate", "Fiona", "Victoria",
+    "Google US English", "Google UK English Female", "Microsoft Aria", "Microsoft Jenny", "Microsoft Zira", "Microsoft Libby", "Microsoft Sonia"];
+  var GIONG_ANH_BO = /albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|good news|hysterical|jester|organ|superstar|trinoids|whisper|wobble|zarvox|pipe|junior|ralph|fred|kathy|grandma|grandpa|rocko|eddy|reed|sandy|shelley|flo|\bmale\b|david|mark|daniel|alex|aaron|arthur|gordon|oliver|rishi|tom/i;
   function timGiongAnh() {
     try {
       if (!window.speechSynthesis) return null;
-      var ds = window.speechSynthesis.getVoices() || [], tot = null;
-      for (var i = 0; i < ds.length; i++) {
-        var l = (ds[i].lang || "").toLowerCase().replace("_", "-");
-        if (l.indexOf("en") === 0 && (!tot || (l === "en-us" && tot.lang.toLowerCase().replace("_", "-") !== "en-us"))) tot = ds[i];
+      var ds = window.speechSynthesis.getVoices() || [], en = [], i, j;
+      for (i = 0; i < ds.length; i++) if ((ds[i].lang || "").toLowerCase().indexOf("en") === 0) en.push(ds[i]);
+      if (!en.length) return null;
+      for (j = 0; j < GIONG_ANH_TOT.length; j++)
+        for (i = 0; i < en.length; i++) if (en[i].name.indexOf(GIONG_ANH_TOT[j]) === 0) return en[i];
+      var tot = null;
+      for (i = 0; i < en.length; i++) {
+        if (GIONG_ANH_BO.test(en[i].name)) continue;
+        var l = en[i].lang.toLowerCase().replace("_", "-");
+        if (!tot || (/female/i.test(en[i].name) && !/female/i.test(tot.name)) || (l === "en-us" && tot.lang.toLowerCase().replace("_", "-") !== "en-us")) tot = en[i];
       }
-      return tot;
+      return tot;   // không có giọng hợp thì để máy tự chọn theo lang "en-US" (không gán giọng vui)
     } catch (e) { return null; }
   }
   function docTiengAnh(chu, tuyChon) {
