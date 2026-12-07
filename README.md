@@ -128,9 +128,21 @@ Trang nào có tên miền nằm trong `TTV_DANH_SACH` (các góc học) chỉ c
 - **Học thử một bài** (khách chưa đăng nhập): cổng trả lời `{hopLe: true, cheDo: "thu", duongThu: [...]}`. Trang không nằm trong `duongThu` (ví dụ `/bai-2/`) thì hiện "Bạn đã học thử xong một bài!" kèm nút Đăng nhập, Đăng ký. Danh sách trang học thử của mỗi góc khai trong cổng (`chung/gioi-thieu-goc.js` của kho cong-truong-tieng-viet).
 - Khi biết chế độ học, bộ mẫu phát sự kiện `document` → `"ttv-che-do"` (`event.detail.cheDo` là `"hoc"` hoặc `"thu"`). Trang mục lục dùng sự kiện này và `TTV.cheDoHoc()` để vẽ nhãn "Đăng nhập để học" cho các bài sau bài thử. `TTV.duongDangNhap(ky)` trả đường tới trang đăng nhập của cổng (mở bằng `target="_top"`, vẫn cùng tab).
 - Góc học một trang (bài mở bằng mã trong trang, không đổi địa chỉ) gọi `TTV.choPhepBai(maBai)` trước khi mở một bài. Hàm trả `false` và mời đăng nhập khi khách học thử mở bài khác bài thử (`baiThu` do cổng gửi). `TTV.cheDoHoc()` trả `"hoc"`, `"thu"` hoặc `null`.
+- Từ 07-12-2026 câu trả lời có thêm `micro: true` khi người học được dùng micro (xem "Micro cho đọc thơ"); bộ mẫu trả lời qua `TTV.choMicro()`.
 - Không đổi hay xoá khoá localStorage nào: sao và tiến độ trên máy giữ nguyên.
 - Trang không có trong `TTV_DANH_SACH` (ví dụ mau.cvcec.org, máy thử `localhost`) không bị ảnh hưởng.
 - Đây là lớp chặn cho người dùng thông thường. Người rành kỹ thuật vẫn có thể vượt qua, vì mã nguồn trang tĩnh luôn tải về trình duyệt.
+
+## Micro cho đọc thơ (từ 07-12-2026)
+
+CVCEC (chị Trang, 07-12-2026): "có để micro ở phần đọc thơ nhé". Đọc thơ ở Bài học cuộc sống và Tiếng Việt cơ bản dùng nhận dạng giọng nói của trình duyệt như Luyện từ/câu của cổng, cùng quy tắc tắt micro.
+
+- `TTV.choMicro()` → `true`/`false`. Chỉ cổng trả lời: trong `cvcec-cong-tra-loi` cổng gửi thêm `micro: true` khi người học đã đăng nhập (không phải học thử) và không cần cha mẹ đồng ý theo nơi ở (`canChaMeDongY` của cổng), hoặc cha mẹ đã bật "Cho dùng micro ở Luyện nói" (`dongYMicro`). Mở thẳng ngoài cổng, học thử, cổng chưa trả lời hoặc cổng cũ không gửi cờ: `false`. Biết câu trả lời thì bộ mẫu phát sự kiện `document` → `"ttv-micro"` (`event.detail.choMicro`); trang vẽ nút lúc đầu theo `false` rồi vẽ lại khi có sự kiện.
+- Khung của cổng phải trao quyền micro cho nguồn của góc (thuộc tính `allow` của iframe, danh sách `NGUON_MICRO` trong `index.html` của cổng).
+- `TTV.nhanDang.hoTro()`: trình duyệt có nhận dạng giọng nói không (Safari, Chrome, Edge có; Firefox chưa).
+- `TTV.nhanDang.nghe({ soTieng, lienTuc, moiLuc })` → `Promise<{ chu, cacCach }>`. Gọi sau khi người học chạm. Không có `choMicro()` thì từ chối ngay (`{ ma: "khong-cho" }`), không mở micro. `lienTuc: true` (đọc cả khổ) nghe tới khi gọi `TTV.nhanDang.dung()` hoặc hết giờ; `moiLuc(chu)` cho chữ đang nghe. Lỗi: `{ ma }` là `khong-cho`, `khong-ho-tro`, `not-allowed`, `no-speech`, `audio-capture`, `network`, `aborted`, `chung`. `TTV.nhanDang.huy()` bỏ lượt nghe.
+- `TTV.nhanDang.cham(mau, nghe)` → `{ diem, dung, tong, tieng: [{ chu, kq }] }`: so từng tiếng sau khi chuẩn hoá NFC, chữ thường, bỏ dấu câu ("hoà" và "hòa" là một; số "6" đổi ra "sáu"); `kq` là `"dung"`, `"sai"` hoặc `"thieu"`; `diem` = tỉ lệ tiếng đúng (0–100). `nghe` là chuỗi hoặc mảng các cách máy nghe (lấy cách tốt nhất). `TTV.nhanDang.tachTieng(cau)` trả mảng tiếng đã chuẩn hoá.
+- Bộ mẫu không ghi âm, không lưu, không gửi âm thanh hay chữ đi đâu; trình duyệt gửi giọng tới Google (Chrome, Edge) hoặc Apple (Safari) để đổi thành chữ. Không thêm khoá localStorage.
 
 ## Ảnh (`assets/`)
 

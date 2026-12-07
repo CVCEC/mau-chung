@@ -461,6 +461,7 @@
       if (d.hopLe !== true) { khoaGocHoc(muc); return; }
       cheDoHoc = d.cheDo === "thu" ? "thu" : "hoc";
       baiThu = typeof d.baiThu === "string" ? d.baiThu : null;
+      datMicroCong(cheDoHoc === "hoc" && d.micro === true);   // 07-12-2026: cổng cho dùng micro (TTV.choMicro)
       // Báo cho trang biết chế độ học (ví dụ để vẽ nhãn "Đăng nhập để học" trên mục lục)
       try { document.dispatchEvent(new CustomEvent("ttv-che-do", { detail: { cheDo: cheDoHoc, baiThu: baiThu } })); } catch (e) {}
       // Học thử: trang không thuộc bài 1 thì mời đăng nhập
@@ -882,6 +883,152 @@
     return null;
   }
 
+  // ------------------------------------------------------------------
+  // MICRO CHO ĐỌC THƠ (07-12-2026, CVCEC – chị Trang: "có để micro ở phần đọc thơ nhé").
+  // TTV.choMicro() → true/false: người học có được dùng micro không. CHỈ cổng trả lời câu này:
+  //   cổng gửi micro: true trong "cvcec-cong-tra-loi" khi người học đã đăng nhập (không phải học thử) và
+  //   không cần cha mẹ đồng ý theo nơi ở (canChaMeDongY của cổng), hoặc cha mẹ đã bật dongYMicro.
+  //   Mở thẳng ngoài cổng, học thử, cổng chưa trả lời, cổng cũ không gửi cờ → false (an toàn cho trẻ).
+  //   Biết câu trả lời (hoặc câu trả lời đổi) thì bộ mẫu phát sự kiện document "ttv-micro" (detail.choMicro).
+  // TTV.nhanDang: nghe một câu / một khổ bằng nhận dạng giọng nói CỦA TRÌNH DUYỆT (Chrome/Edge gửi giọng tới
+  //   Google, Safari tới Apple để đổi thành chữ). Bộ mẫu không ghi âm, không lưu, không gửi âm thanh hay chữ đi đâu.
+  //   - hoTro(): trình duyệt có nhận dạng giọng nói không.
+  //   - nghe({ soTieng, lienTuc, moiLuc }) → Promise<{ chu, cacCach }>; lỗi → { ma: "khong-cho" | "khong-ho-tro" |
+  //     "not-allowed" | "no-speech" | "audio-capture" | "network" | "aborted" | "chung" }. Không có choMicro() thì
+  //     từ chối ngay ("khong-cho"), không mở micro. lienTuc: true (đọc cả khổ) nghe tới khi gọi dung() hoặc hết giờ.
+  //   - dung(): ngừng nghe và chấm phần đã nghe được; huy(): bỏ lượt nghe.
+  //   - cham(mau, nghe) → { diem (0–100, tỉ lệ tiếng đúng), dung, tong, tieng: [{ chu, kq: "dung"|"sai"|"thieu" }] }.
+  //     So sánh sau khi chuẩn hoá NFC, chữ thường, bỏ dấu câu; "hoà" và "hòa" là một; số máy viết ("6") đổi ra chữ.
+  //     nghe là chuỗi hoặc mảng các cách máy nghe (lấy cách được điểm cao nhất).
+  //   - tachTieng(cau) → mảng tiếng đã chuẩn hoá.
+  // ------------------------------------------------------------------
+  var microCong = false;
+  function choMicro() { return trongKhung && cheDoHoc === "hoc" && microCong === true; }
+  function datMicroCong(co) {
+    co = co === true;
+    var cu = microCong; microCong = co;
+    if (!co) huyNghe();
+    if (cu !== co || !daBaoMicro) {
+      daBaoMicro = true;
+      try { document.dispatchEvent(new CustomEvent("ttv-micro", { detail: { choMicro: choMicro() } })); } catch (e) {}
+    }
+  }
+  var daBaoMicro = false;
+
+  var DAU_THANH_ND = { "̀": "2", "́": "1", "̃": "4", "̉": "3", "̣": "5" };
+  var SO_ND = ["không", "một", "hai", "ba", "bốn", "năm", "sáu", "bảy", "tám", "chín"];
+  function soRaChuND(n) {
+    n = parseInt(n, 10);
+    if (isNaN(n) || n < 0 || n > 99) return null;
+    if (n < 10) return SO_ND[n];
+    var ch = Math.floor(n / 10), dv = n % 10;
+    var s = n < 20 ? "mười" : SO_ND[ch] + " mươi";
+    if (dv === 1 && n > 20) s += " mốt"; else if (dv === 4 && n > 20) s += " tư"; else if (dv === 5) s += " lăm"; else if (dv) s += " " + SO_ND[dv];
+    return s;
+  }
+  var BO_DAU_CAU = (function () {
+    try { return new RegExp("[^\\p{L}\\p{N}\\s]", "gu"); } catch (e) { return /[.,!?;:"'“”‘’«»()\[\]{}…–—\-\/\\*#@&%+=<>|~^_`]/g; }
+  })();
+  function tachTiengND(cau) {
+    var s = String(cau == null ? "" : cau).normalize("NFC").toLowerCase()
+      .replace(/\d+/g, function (so) { var c = soRaChuND(so); return " " + (c || so) + " "; })
+      .replace(BO_DAU_CAU, " ");
+    return s.split(/\s+/).filter(Boolean);
+  }
+  // Khoá so sánh một tiếng: phần chữ (không dấu thanh) + dấu thanh, để "hoà" và "hòa" trùng nhau
+  function khoaTieng(t) {
+    var d = String(t).normalize("NFD"), thanh = "0", goc = "";
+    for (var i = 0; i < d.length; i++) { var c = d.charAt(i); if (DAU_THANH_ND[c]) thanh = DAU_THANH_ND[c]; else goc += c; }
+    return goc.normalize("NFC") + thanh;
+  }
+  function chamMot(mau, nghe) {
+    var a = tachTiengND(mau), b = tachTiengND(nghe);
+    var ka = a.map(khoaTieng), kb = b.map(khoaTieng), n = a.length, m = b.length, i, j;
+    var D = [];
+    for (i = 0; i <= n; i++) { D.push([]); for (j = 0; j <= m; j++) D[i].push(i === 0 ? j : j === 0 ? i : 0); }
+    for (i = 1; i <= n; i++) for (j = 1; j <= m; j++)
+      D[i][j] = Math.min(D[i - 1][j] + 1, D[i][j - 1] + 1, D[i - 1][j - 1] + (ka[i - 1] === kb[j - 1] ? 0 : 1));
+    var kq = new Array(n);
+    i = n; j = m;
+    while (i > 0) {
+      if (j > 0 && D[i][j] === D[i - 1][j - 1] + (ka[i - 1] === kb[j - 1] ? 0 : 1)) { kq[i - 1] = ka[i - 1] === kb[j - 1] ? "dung" : "sai"; i--; j--; }
+      else if (D[i][j] === D[i - 1][j] + 1) { kq[i - 1] = "thieu"; i--; }
+      else j--;
+    }
+    var dung = 0, tieng = [];
+    for (i = 0; i < n; i++) { if (kq[i] === "dung") dung++; tieng.push({ chu: a[i], kq: kq[i] }); }
+    return { diem: n ? Math.round(dung / n * 100) : 0, dung: dung, tong: n, tieng: tieng, nghe: String(nghe == null ? "" : nghe) };
+  }
+  function chamDoc(mau, nghe) {
+    var ds = Object.prototype.toString.call(nghe) === "[object Array]" ? nghe : [nghe];
+    var tot = null;
+    for (var i = 0; i < ds.length; i++) { var k = chamMot(mau, ds[i]); if (!tot || k.dung > tot.dung) tot = k; }
+    return tot || chamMot(mau, "");
+  }
+
+  var dangNghe = null; // { r, xong, loi, ds, tam, coLoi, hen }
+  function mayNhanDang() { return window.SpeechRecognition || window.webkitSpeechRecognition || null; }
+  function huyNghe() {
+    var g = dangNghe; if (!g) return;
+    g.huy = true;
+    try { g.r.abort(); } catch (e) {}
+  }
+  function dungNghe() {
+    var g = dangNghe; if (!g) return;
+    try { g.r.stop(); } catch (e) {}
+  }
+  function ngheNhanDang(tuyChon) {
+    tuyChon = tuyChon || {};
+    if (!choMicro()) return Promise.reject({ ma: "khong-cho" });
+    var May = mayNhanDang();
+    if (!May) return Promise.reject({ ma: "khong-ho-tro" });
+    huyNghe();
+    return new Promise(function (xong, loi) {
+      var r;
+      try { r = new May(); } catch (e) { loi({ ma: "chung" }); return; }
+      var lienTuc = tuyChon.lienTuc === true;
+      var soTieng = soNguyen(tuyChon.soTieng || 10, 1, 400);
+      r.lang = "vi-VN";
+      r.interimResults = true;
+      r.maxAlternatives = lienTuc ? 1 : 5;
+      r.continuous = lienTuc;
+      var g = { r: r, ds: [], tam: "", coLoi: null, huy: false, hen: 0 };
+      dangNghe = g;
+      g.hen = setTimeout(function () { try { r.stop(); } catch (e) {} }, Math.min(lienTuc ? 120000 : 20000, 5000 + soTieng * 900));
+      r.onresult = function (ev) {
+        var tam = "", i, j;
+        for (i = ev.resultIndex; i < ev.results.length; i++) {
+          var kq = ev.results[i];
+          if (kq.isFinal) {
+            if (lienTuc) g.ds.push(kq[0].transcript);
+            else for (j = 0; j < kq.length; j++) g.ds.push(kq[j].transcript);
+          } else tam += kq[0].transcript;
+        }
+        g.tam = tam;
+        if (typeof tuyChon.moiLuc === "function") {
+          try { tuyChon.moiLuc(lienTuc ? (g.ds.join(" ") + " " + tam).trim() : (tam || g.ds[0] || "")); } catch (e) {}
+        }
+      };
+      r.onerror = function (ev) { g.coLoi = (ev && ev.error) || "chung"; };
+      r.onend = function () {
+        clearTimeout(g.hen);
+        if (dangNghe === g) dangNghe = null;
+        if (g.daXong) return;
+        g.daXong = true;
+        if (g.huy) { loi({ ma: "aborted" }); return; }
+        var cacCach = lienTuc ? (g.ds.length || g.tam ? [(g.ds.join(" ") + " " + g.tam).trim()] : []) : g.ds.slice();
+        if (!cacCach.length && g.tam) cacCach.push(g.tam);
+        if (cacCach.length) { xong({ chu: cacCach[0], cacCach: cacCach }); return; }
+        var ma = g.coLoi || "no-speech";
+        if (["not-allowed", "service-not-allowed"].indexOf(ma) >= 0) ma = "not-allowed";
+        else if (["no-speech", "audio-capture", "network", "aborted"].indexOf(ma) < 0) ma = "chung";
+        loi({ ma: ma });
+      };
+      try { r.start(); } catch (e) { clearTimeout(g.hen); if (dangNghe === g) dangNghe = null; loi({ ma: "chung" }); }
+    });
+  }
+  window.addEventListener("pagehide", huyNghe);
+
   // kq: { bai, hoatDong, soTroChoi, diem, diemToiDa, sao (0–3), thoiGianGiay, xong (true khi chơi hết trò), cau (không bắt buộc) }
   function ghiKetQua(kq) {
     kq = kq || {};
@@ -912,6 +1059,9 @@
     giong: { coGiongViet: coGiongViet, doc: docChu, phat: phat, dung: dungDoc, tenChuCai: tenChuCai, moKhoa: moKhoaGiong },
     phat: phat,           // TTV.phat({ tep, chu }) – như README; TTV.giong.phat là cùng một hàm
     ghiKetQua: ghiKetQua,
+    // Micro cho đọc thơ (07-12-2026): TTV.choMicro() do cổng trả lời; TTV.nhanDang nghe – chấm bằng nhận dạng của trình duyệt
+    choMicro: choMicro,
+    nhanDang: { hoTro: function () { return !!mayNhanDang(); }, nghe: ngheNhanDang, dung: dungNghe, huy: huyNghe, cham: chamDoc, tachTieng: tachTiengND },
     loaiLoi: loaiLoi,
     danhSach: TTV_DANH_SACH,
     banQuyen: TTV_BAN_QUYEN,
