@@ -149,7 +149,7 @@ CVCEC (chị Trang, 07-12-2026): "có để micro ở phần đọc thơ nhé". 
 `logo.png` và 8 ảnh Trâu Con chính thức (chép từ CVCEC/khobautiengviet): `trau-wave`, `trau-cheer`, `trau-hiking`,
 `trau-reading`, `trau-thinking`, `trau-thumbs-up`, `trau-listening`, `trau-peeking`. Không vẽ lại, không kéo méo
 (luôn để `width:auto` hoặc `height:auto`).
-`assets/cvcec-logo.png` – logo CVCEC (đã tải lên 14-11-2026). Ngoài ra có `trau-pointing.png`, `trau-flag.png`.
+`assets/cvcec-logo.png` – logo CVCEC (đã tải lên 14-11-2026). Ngoài ra có `trau-pointing.png`. `trau-flag.png` (Trâu Con cầm cờ) vẫn để trong `assets/` nhưng không trang nào dùng nữa: từ 07-12-2026 CVCEC bỏ hết hình và chữ về lá cờ ở các góc học; góc Ngữ pháp đổi sang `trau-thinking.png`.
 
 ## Quy tắc phiên bản
 

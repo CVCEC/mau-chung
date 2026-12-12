@@ -38,7 +38,7 @@
     // Ngữ pháp: tài liệu tham khảo Bậc 2–4 của Lộ trình
     { id: "nguphap", ten_vi: "Ngữ pháp tiếng Việt", ten_en: "Vietnamese Grammar", ngan_vi: "Ngữ pháp", ngan_en: "Grammar",
       mo_ta_vi: "Từ, cụm từ, câu và hội thoại: 37 bài nâng cao", mo_ta_en: "Words, phrases, sentences and conversation: 37 advanced lessons",
-      url: "https://nguphap.cvcec.org/", nhom: "lo-trinh", mau: "#5868D0", mau_dam: "#2F3D96", mau_nhat: "#E6E9FA", trau: "trau-flag.png" },
+      url: "https://nguphap.cvcec.org/", nhom: "lo-trinh", mau: "#5868D0", mau_dam: "#2F3D96", mau_nhat: "#E6E9FA", trau: "trau-thinking.png" },
     // ---- Văn hoá Việt (mọi người) ----
     { id: "vanhoa", ten_vi: "Văn hoá truyền thống", ten_en: "Traditional Culture", ngan_vi: "Văn hoá", ngan_en: "Culture",
       mo_ta_vi: "Lễ Tết, phong tục và đời sống Việt qua bài đọc và trò chơi", mo_ta_en: "Festivals, customs and Vietnamese life through readings and games",
