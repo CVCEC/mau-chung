@@ -1,8 +1,8 @@
-# Giọng đọc AI – trạng thái (Câu dùng chung)
+# Giọng đọc – trạng thái (Câu dùng chung)
 
-- Lần chạy gần nhất: 2026-11-25 08:21 UTC
-- Mô hình: gemini-3.1-flash-tts-preview · giọng Kore · miền Bắc
-- Đã có tiếng: **89 / 89** câu (lần này thêm 8, dùng 6 lượt gọi)
-- Câu Whisper nghe hơi khác chữ (cần nghe kỹ, xem kiem-tra.tsv): 53
-- Câu bỏ qua theo yêu cầu (bo.txt): 0 · câu lỗi: 0
-- Ghi chú: Đã đọc xong mọi câu.
+- Giọng: VieNeu-TTS v3 Turbo (gói vieneu 3.8.7, CPU/ONNX) · CVCEC duyệt 13-12-2026 · Hải Đăng cho lời Trâu Con, Ngọc Huyền cho bài; tạm dùng tới khi có giọng người thu
+- Lần chạy gần nhất: 2026-12-13 14:52 UTC
+- Đã có tiếng VieNeu: **89 / 89** câu (Hải Đăng 25, Ngọc Huyền 64); lần này thêm/thay 0
+- Câu không đọc bằng VieNeu: bo.txt 0
+- Tệp có sẵn chưa ghi sổ (giữ nguyên, không ghi đè): 0
+- Tệp cần nghe kỹ (vieneu-kiem-tra.tsv): 0

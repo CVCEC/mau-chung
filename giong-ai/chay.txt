@@ -1,7 +1,4 @@
-# Cài đặt cho robot giọng đọc AI. Sửa và lưu tệp này thì robot chạy ngay một lần.
+# Cài đặt cho robot giọng đọc VieNeu-TTS (tools/giong_vieneu.py). Sửa và lưu tệp này thì robot chạy ngay một lần.
 # Mỗi dòng TÊN=giá trị. Dòng bắt đầu bằng # là ghi chú.
 TEN_GOC=Câu dùng chung
-GIONG=Kore
-GIONG_VUNG=bac
-LO=20
-LO_CHU=700
+# 13-12-2026: đã thay xong toàn bộ giọng AI Kore cũ bằng VieNeu (lượt TAO_LAI=1 đã chạy, dòng đã xoá).

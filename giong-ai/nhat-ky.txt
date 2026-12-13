@@ -1,10 +1,2 @@
-0.00  di  |  Z
-0.00  quờ  |  Quâng
-Lô 6 câu có 3 câu lệch nhiều – có thể cắt sai, chia đôi để đọc lại
-Lô 3 câu có 3 câu lệch nhiều – có thể cắt sai, chia đôi để đọc lại
-0.00  năm  |  NAMM
-0.00  sáu  |  Chào!
-0.00  bảy  |  Bye!
-0.00  tám  |  Tạm!
-1.00  chín  |  Chín
-1.00  mười  |  Mười
+Câu dùng chung: 89 câu · cần tạo 0 · bỏ qua (bo.txt) 0 · bỏ cách đọc [] 0 · tệp có sẵn chưa ghi sổ giữ nguyên 0
+Không còn câu nào cần tạo.
