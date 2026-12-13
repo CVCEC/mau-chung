@@ -31,9 +31,11 @@
       url: "https://baihoc.cvcec.org/?phan=tieng-viet", nhom: "lang", phan: "tieng-viet", duong: "^/(bai-0?([1-9]|[1-7][0-9]|80)|on-tap-[0-9]+)(/|$)",
       mau: "#3A86D4", mau_dam: "#1F5FA8", mau_nhat: "#DEEBF9", trau: "trau-thinking.png" },
     // ---- Học theo bậc (Lộ trình theo khung năng lực, từ 15 tuổi) ----
-    // Vui học: Quyển 1–2 (Bậc 0–1) và Chương trình CVCEC (Bậc 2–5, mã bài cv-b<bậc>-<NN>)
-    { id: "vuihoc", ten_vi: "Vui học tiếng Việt", ten_en: "Fun with Vietnamese", ngan_vi: "Vui học", ngan_en: "Fun Vietnamese",
-      mo_ta_vi: "Quyển 1–2 cho Bậc 0–1, Chương trình CVCEC cho Bậc 2–5", mo_ta_en: "Books 1–2 for Levels 0–1, the CVCEC programme for Levels 2–5",
+    // Tiếng Việt theo bậc – Chương trình CVCEC (id giữ "vuihoc", tên miền vuihoctiengviet.cvcec.org giữ nguyên):
+    // Bậc 0–5 do CVCEC tự soạn (mã bài cv-b<bậc>-<NN>, tc-b01), tuyến Đọc – viết dv-NN, bài xếp bậc.
+    // 13-12-2026 (CVCEC): sách "Vui học tiếng Việt" Quyển 1–2 đã gỡ; đổi tên góc.
+    { id: "vuihoc", ten_vi: "Tiếng Việt theo bậc – Chương trình CVCEC", ten_en: "Vietnamese by level – CVCEC programme", ngan_vi: "Tiếng Việt theo bậc", ngan_en: "Vietnamese by level",
+      mo_ta_vi: "Bậc 0–5 do CVCEC biên soạn, tuyến Đọc – viết và bài xếp bậc", mo_ta_en: "Levels 0–5 written by CVCEC, a reading & writing track and a placement check",
       url: "https://vuihoctiengviet.cvcec.org/", nhom: "lo-trinh", mau: "#6CBF45", mau_dam: "#3B7A1F", mau_nhat: "#E6F5DC", trau: "trau-thumbs-up.png" },
     // Ngữ pháp: tài liệu tham khảo Bậc 2–4 của Lộ trình
     { id: "nguphap", ten_vi: "Ngữ pháp tiếng Việt", ten_en: "Vietnamese Grammar", ngan_vi: "Ngữ pháp", ngan_en: "Grammar",
