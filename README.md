@@ -54,7 +54,7 @@ Phông tự lưu ở `v1/phong/` (woff2, latin + vietnamese, giấy phép OFL tr
 
 ## Giọng đọc (từ 17-11-2026)
 
-**Giọng chuẩn của Trâu Con (từ 25-11-2026):** giọng AI **Kore** (Google Gemini, miền Bắc), dùng chung cho mọi góc học. Mỗi kho có robot giọng đọc AI (`tools/giong_ai.py`, `giong-ai/`) tạo tệp mp3 mỗi ngày; bản thu giọng người thật đặt đè lên tệp AI thì robot không ghi đè. Mã API dùng chung khoảng 100 lượt/ngày nên mỗi kho có trần `TOI_DA_LUOT` trong `giong-ai/chay.txt`. Các công cụ `studio.html` tạo giọng "Elio" cũ đã ngừng dùng; 50 video của Bài học cuộc sống vẫn giọng Elio cho tới khi dựng lại.
+**Giọng tạm của trường (CVCEC duyệt 13-12-2026):** giọng **VieNeu-TTS v3 Turbo** (gói `vieneu` 3.8.7, Apache-2.0, chạy CPU trên GitHub Actions, không cần khoá API) thay giọng AI Kore/Elio (Google Gemini) cũ: lời Trâu Con đọc bằng giọng nam **Hải Đăng**, từ, câu, bài đọc, chữ cái… đọc bằng giọng nữ **Ngọc Huyền**; tạm dùng tới khi có giọng người thu. Mỗi kho có robot `tools/giong_vieneu.py` (`.github/workflows/giong-ai.yml`, thư mục `giong-ai/`; bảng phân giọng `giong-ai/giong.tsv`, sổ tệp `giong-ai/vieneu.tsv`). Giọng người thật đã thu (bản ghi cô Hà, giọng học sinh ở Triển lãm…) giữ nguyên, không ghi đè. Video có giọng AI ghi sẵn (Bài học cuộc sống, Truyện cổ tích…) vẫn giọng cũ cho tới khi dựng lại.
 
 Tạm dùng giọng máy của thiết bị khi chưa có tệp thu âm chuẩn. Trang không gọi speechSynthesis trực tiếp mà dùng:
 

@@ -159,6 +159,6 @@ Mỗi góc học tự giữ danh sách câu của mình. Thứ tự ưu tiên th
 | 4 | Khám phá Việt Nam (khampha-vietnam) | 1–3 | `js/phrases.js`, `js/video-manifest.js` | Chưa có tệp; giọng máy dự phòng |
 | 5 | Truyện cổ tích (truyencotich) | 3–4 | `AM-THANH.md` (290 tệp) | Chưa có tệp; giọng máy dự phòng |
 | – | Bài học cuộc sống (baihoccuocsong) | 3–4 | – | Đã có giọng cô Hà |
-| – | Về Nhà Em (venhaem) | 2 | `giong-ai/can-doc.tsv` | Đã có 129/129 tệp giọng AI; có thể thay bằng giọng người sau |
-| – | Tiếng Việt theo bậc – Chương trình CVCEC (vuihoctiengviet) | 0–5 | `giong-ai/can-doc.tsv` (node tools/thieu_tieng.js) | Bài CVCEC đang dùng tệp giọng AI có sẵn (giữ tạm); từ 13-12-2026 thu giọng người thật thay dần, không tạo thêm giọng AI. Sách Quyển 1–2 (và thẻ "Mở rộng 15+") đã gỡ 13-12-2026 |
+| – | Về Nhà Em (venhaem) | 2 | `giong-ai/can-doc.tsv` | Có tệp giọng tạm VieNeu-TTS (13-12-2026); có thể thay bằng giọng người sau |
+| – | Tiếng Việt theo bậc – Chương trình CVCEC (vuihoctiengviet) | 0–5 | `giong-ai/can-doc.tsv` (node tools/thieu_tieng.js) | Bài CVCEC dùng giọng tạm VieNeu-TTS (Hải Đăng cho Trâu Con, Ngọc Huyền cho bài; CVCEC 13-12-2026); giọng người thật thu dần sẽ thay. Sách Quyển 1–2 (và thẻ "Mở rộng 15+") đã gỡ 13-12-2026 |
 | – | Tiếng Việt cơ bản, Văn hoá, Ngữ pháp | 0–4 | – | Chưa rà phần âm thanh; sẽ bổ sung |
