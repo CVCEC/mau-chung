@@ -1,10 +1,95 @@
-0.00  di  |  Z
-0.00  quờ  |  Quâng
-Lô 6 câu có 3 câu lệch nhiều – có thể cắt sai, chia đôi để đọc lại
-Lô 3 câu có 3 câu lệch nhiều – có thể cắt sai, chia đôi để đọc lại
-0.00  năm  |  NAMM
-0.00  sáu  |  Chào!
-0.00  bảy  |  Bye!
-0.00  tám  |  Tạm!
-1.00  chín  |  Chín
-1.00  mười  |  Mười
+Câu dùng chung: 89 câu · cần tạo 89 · bỏ qua (bo.txt) 0 · bỏ cách đọc [] 0 · tệp có sẵn chưa ghi sổ giữ nguyên 0
+Nạp VieNeu 3.8.7: 12.1 giây; backend=onnx
+  pnnbao-ump/VieNeu-TTS-v3-Turbo: bản đang có trên Hugging Face b5daee790bf7f94da74232259b4d8388dd2b80a7 · ghim b5daee790bf7f94da74232259b4d8388dd2b80a7
+  OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano: bản đang có trên Hugging Face 6aa02b01e445cc585582cf0ba480bc3ea6c8dd68 · ghim 6aa02b01e445cc585582cf0ba480bc3ea6c8dd68
+  OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX: bản đang có trên Hugging Face ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae · ghim (chưa ghim)
+1/89 Hải Đăng 0.68s -20dB | Đúng rồi!
+2/89 Hải Đăng 0.64s -20dB | Giỏi lắm!
+3/89 Hải Đăng 0.64s -20dB | Tuyệt vời!
+4/89 Hải Đăng 0.94s -19dB | Bạn làm được rồi!
+5/89 Hải Đăng 0.81s -19dB | Thử lại nhé.
+6/89 Hải Đăng 1.73s -18dB | Gần đúng rồi, thử lại nhé.
+7/89 Hải Đăng 1.04s -19dB | Bạn được một ngôi sao!
+8/89 Hải Đăng 1.26s -20dB | Bạn được hai ngôi sao!
+9/89 Hải Đăng 1.25s -19dB | Bạn được ba ngôi sao!
+10/89 Hải Đăng 2.04s -18dB | Bạn học xong bài này rồi. Giỏi quá!
+11/89 Hải Đăng 1.81s -20dB | Chào các bạn! Mình là Trâu Con.
+12/89 Hải Đăng 1.56s -19dB | Hôm nay các bạn muốn học gì nào?
+13/89 Hải Đăng 0.85s -19dB | Bắt đầu nào!
+14/89 Hải Đăng 1.50s -19dB | Các bạn nghe rồi chọn đúng nhé.
+15/89 Hải Đăng 1.04s -20dB | Các bạn nghe lại nhé.
+16/89 Hải Đăng 1.25s -20dB | Các bạn đọc theo mình nhé.
+17/89 Hải Đăng 1.28s -20dB | Các bạn chạm vào tranh nhé.
+18/89 Hải Đăng 1.71s -20dB | Các bạn kéo thẻ vào đúng chỗ nhé.
+19/89 Hải Đăng 1.52s -18dB | Các bạn nối từ với tranh nhé.
+20/89 Hải Đăng 1.83s -19dB | Các bạn xếp các từ thành câu nhé.
+21/89 Hải Đăng 1.25s -21dB | Các bạn nói cả câu nhé.
+22/89 Hải Đăng 1.39s -20dB | Các bạn viết chữ vào ô nhé.
+23/89 Hải Đăng 1.10s -19dB | Mình học tiếp nhé.
+24/89 Hải Đăng 1.75s -22dB | Các bạn nghỉ một chút rồi học tiếp nhé.
+25/89 Hải Đăng 1.86s -21dB | Tạm biệt các bạn! Hẹn gặp lại nhé.
+26/89 Ngọc Huyền 0.41s -19dB | a
+27/89 Ngọc Huyền 0.45s -19dB | á
+28/89 Ngọc Huyền 0.43s -18dB | ớ
+29/89 Ngọc Huyền 0.44s -18dB | bờ
+30/89 Ngọc Huyền 0.41s -18dB | cờ
+31/89 Ngọc Huyền 0.45s -18dB | dờ
+32/89 Ngọc Huyền 0.40s -18dB | đờ
+33/89 Ngọc Huyền 0.39s -13dB | e
+34/89 Ngọc Huyền 0.39s -15dB | ê
+35/89 Ngọc Huyền 0.45s -18dB | gờ
+36/89 Ngọc Huyền 0.41s -18dB | hờ
+37/89 Ngọc Huyền 0.36s -13dB | i
+38/89 Ngọc Huyền 0.41s -18dB | ca
+39/89 Ngọc Huyền 0.46s -18dB | lờ
+40/89 Ngọc Huyền 0.44s -18dB | mờ
+41/89 Ngọc Huyền 0.47s -18dB | nờ
+42/89 Ngọc Huyền 0.40s -16dB | o
+43/89 Ngọc Huyền 0.37s -15dB | ô
+44/89 Ngọc Huyền 0.40s -18dB | ơ
+45/89 Ngọc Huyền 0.39s -13dB | pờ
+46/89 Ngọc Huyền 0.41s -18dB | quờ
+47/89 Ngọc Huyền 0.49s -19dB | rờ
+48/89 Ngọc Huyền 0.48s -19dB | sờ
+49/89 Ngọc Huyền 0.43s -18dB | tờ
+50/89 Ngọc Huyền 0.45s -18dB | u
+51/89 Ngọc Huyền 0.39s -14dB | ư
+52/89 Ngọc Huyền 0.43s -18dB | vờ
+53/89 Ngọc Huyền 0.46s -18dB | xờ
+54/89 Ngọc Huyền 0.59s -19dB | i dài
+55/89 Ngọc Huyền 0.39s -16dB | chờ
+56/89 Ngọc Huyền 0.43s -18dB | gờ
+57/89 Ngọc Huyền 0.45s -18dB | di
+58/89 Ngọc Huyền 0.43s -18dB | khờ
+59/89 Ngọc Huyền 0.47s -18dB | ngờ
+60/89 Ngọc Huyền 0.47s -18dB | ngờ
+61/89 Ngọc Huyền 0.47s -18dB | nhờ
+62/89 Ngọc Huyền 0.44s -18dB | phờ
+63/89 Ngọc Huyền 0.40s -15dB | quờ
+64/89 Ngọc Huyền 0.40s -14dB | thờ
+65/89 Ngọc Huyền 0.46s -18dB | trờ
+66/89 Ngọc Huyền 0.44s -19dB | ma
+67/89 Ngọc Huyền 0.40s -18dB | mà
+68/89 Ngọc Huyền 0.47s -19dB | má
+69/89 Ngọc Huyền 0.45s -19dB | mả
+70/89 Ngọc Huyền 0.49s -19dB | mã
+71/89 Ngọc Huyền 0.45s -19dB | mạ
+72/89 Ngọc Huyền 3.00s -18dB | ma, mà, má, mả, mã, mạ
+73/89 Ngọc Huyền 0.64s -19dB | thanh ngang
+74/89 Ngọc Huyền 0.69s -19dB | dấu huyền
+75/89 Ngọc Huyền 0.61s -19dB | dấu sắc
+76/89 Ngọc Huyền 0.66s -19dB | dấu hỏi
+77/89 Ngọc Huyền 0.68s -20dB | dấu ngã
+78/89 Ngọc Huyền 0.57s -19dB | dấu nặng
+79/89 Ngọc Huyền 0.42s -18dB | không
+80/89 Ngọc Huyền 0.39s -14dB | một
+81/89 Ngọc Huyền 0.45s -19dB | hai
+82/89 Ngọc Huyền 0.46s -19dB | ba
+83/89 Ngọc Huyền 0.50s -18dB | bốn
+84/89 Ngọc Huyền 0.46s -19dB | năm
+85/89 Ngọc Huyền 0.48s -19dB | sáu
+86/89 Ngọc Huyền 0.46s -20dB | bảy
+87/89 Ngọc Huyền 0.41s -20dB | tám
+88/89 Ngọc Huyền 0.46s -18dB | chín
+89/89 Ngọc Huyền 0.38s -14dB | mười
+Lần này: Hải Đăng 25, Ngọc Huyền 64.
