@@ -735,3 +735,7 @@ body[data-ttv-nen="don-gian"] .ttv-canh-trang-tri { display: none; }
   }
   .ttv-the-goc:hover { transform: none; }
 }
+
+/* Banner ảnh Trâu Con (CVCEC duyệt 14-12-2026) – TTV.veBannerAnh chèn img.ttv-banner-anh vào [data-ttv-banner].
+   Màn hẹp hiện trọn ảnh; màn rộng cắt bớt trên/dưới (tối đa 440px), giữ Trâu Con trong khung. */
+.ttv-banner-anh { display: block; width: 100%; height: auto; aspect-ratio: 1536 / 670; max-height: 440px; object-fit: cover; object-position: 40% 55%; background: var(--ttv-kem-rom); -webkit-user-select: none; user-select: none; -webkit-user-drag: none; pointer-events: none; }

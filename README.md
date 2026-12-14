@@ -144,6 +144,12 @@ CVCEC (chị Trang, 07-12-2026): "có để micro ở phần đọc thơ nhé". 
 - `TTV.nhanDang.cham(mau, nghe)` → `{ diem, dung, tong, tieng: [{ chu, kq }] }`: so từng tiếng sau khi chuẩn hoá NFC, chữ thường, bỏ dấu câu ("hoà" và "hòa" là một; số "6" đổi ra "sáu"); `kq` là `"dung"`, `"sai"` hoặc `"thieu"`; `diem` = tỉ lệ tiếng đúng (0–100). `nghe` là chuỗi hoặc mảng các cách máy nghe (lấy cách tốt nhất). `TTV.nhanDang.tachTieng(cau)` trả mảng tiếng đã chuẩn hoá.
 - Bộ mẫu không ghi âm, không lưu, không gửi âm thanh hay chữ đi đâu; trình duyệt gửi giọng tới Google (Chrome, Edge) hoặc Apple (Safari) để đổi thành chữ. Không thêm khoá localStorage.
 
+## Banner ảnh Trâu Con (từ 14-12-2026, CVCEC duyệt)
+- Ảnh ở `v1/banner/<tên>.webp` (1536×670) và `<tên>-800.webp` (màn hẹp): ho-guom, dinh-lang, van-mieu, hue, dong-lua, lop-hoc, hoi-an, xe-buyt, van-hoa, hat-ca, truyen-co-tich, ngu-phap, am-thuc, cuoc-song, trien-lam, kho-bau.
+- Dùng: `<div data-ttv-banner="hat-ca"></div>`; bộ mẫu chèn `img.ttv-banner-anh` và thêm lớp `ttv-co-banner` (gọi lại bằng `TTV.veBannerAnh()`). Ảnh lỗi thì gỡ ảnh và lớp, trang giữ banner cũ.
+- Màn hẹp hiện trọn ảnh; màn rộng cao tối đa 440px, cắt trên/dưới, giữ Trâu Con trong khung (vị trí ở `BANNER_TAM`).
+- Bản gốc (đã tô tường ảnh lớp học, bỏ dải ruy-băng ảnh hát ca): kho chuyen-huong, thư mục banner-moi/.
+
 ## Ảnh (`assets/`)
 
 `logo.png` và 8 ảnh Trâu Con chính thức (chép từ CVCEC/khobautiengviet): `trau-wave`, `trau-cheer`, `trau-hiking`,
