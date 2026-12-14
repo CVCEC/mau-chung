@@ -566,7 +566,7 @@
   // trang giữ banner cũ (lớp ttv-co-banner bị gỡ). Số là vị trí Trâu Con theo chiều ngang (%).
   var BANNER_TAM = { "hat-ca": 52, "truyen-co-tich": 45, "van-mieu": 36, "ho-guom": 35, "ngu-phap": 26,
     "dinh-lang": 37, "lop-hoc": 33, "dong-lua": 35, "am-thuc": 22, "hue": 38, "cuoc-song": 38,
-    "trien-lam": 48, "van-hoa": 42, "xe-buyt": 40, "hoi-an": 37, "kho-bau": 53 };
+    "trien-lam": 48, "van-hoa": 42, "xe-buyt": 40, "hoi-an": 37, "kho-bau": 53, "kham-pha": 45 };
   function veBannerAnh(goc) {
     var ds = (goc || document).querySelectorAll("[data-ttv-banner]");
     for (var i = 0; i < ds.length; i++) (function (el) {

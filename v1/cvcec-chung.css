@@ -737,5 +737,10 @@ body[data-ttv-nen="don-gian"] .ttv-canh-trang-tri { display: none; }
 }
 
 /* Banner ảnh Trâu Con (CVCEC duyệt 14-12-2026) – TTV.veBannerAnh chèn img.ttv-banner-anh vào [data-ttv-banner].
-   Màn hẹp hiện trọn ảnh; màn rộng cắt bớt trên/dưới (tối đa 440px), giữ Trâu Con trong khung. */
-.ttv-banner-anh { display: block; width: 100%; height: auto; aspect-ratio: 1536 / 670; max-height: 440px; object-fit: cover; object-position: 40% 55%; background: var(--ttv-kem-rom); -webkit-user-select: none; user-select: none; -webkit-user-drag: none; pointer-events: none; }
+   Hiện trọn tranh ở mọi cỡ màn (CVCEC 14-12-2026); chỉ cắt nhẹ khi tranh cao quá 80% màn hình (điện thoại xoay ngang). */
+.ttv-banner-anh { display: block; width: 100%; height: auto; aspect-ratio: 1536 / 670; max-height: 80vh; object-fit: cover; object-position: 40% 55%; background: var(--ttv-kem-rom); -webkit-user-select: none; user-select: none; -webkit-user-drag: none; pointer-events: none; }
+
+/* Thẻ tên góc nằm ngay dưới tranh, không đè lên mép dưới tranh (CVCEC 14-12-2026: để thấy trọn tranh).
+   Các trang đặt lề âm riêng cho thẻ này; bộ mẫu ghi đè để mọi trang giống nhau. */
+.ttv-co-banner > .cong-ruot, .ttv-co-banner .bn2d-chu, .ttv-co-banner > .hc-sk-trong, .ttv-co-banner > .hero-chu,
+.ttv-co-banner > .bn-chu, .ttv-co-banner > .tl-ten, .ttv-co-banner .vh-banner-the, .ttv-co-banner + .ht-tieu-de { margin-top: 14px !important; }
