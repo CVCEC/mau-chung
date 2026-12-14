@@ -561,6 +561,33 @@
     });
   }
 
+  // Banner ảnh Trâu Con (CVCEC duyệt 14-12-2026): <div data-ttv-banner="ho-guom"></div>
+  // chèn ảnh mau.cvcec.org/v1/banner/<tên>.webp (bản 800px cho màn hẹp). Ảnh lỗi thì bỏ ảnh,
+  // trang giữ banner cũ (lớp ttv-co-banner bị gỡ). Số là vị trí Trâu Con theo chiều ngang (%).
+  var BANNER_TAM = { "hat-ca": 52, "truyen-co-tich": 45, "van-mieu": 36, "ho-guom": 35, "ngu-phap": 26,
+    "dinh-lang": 37, "lop-hoc": 33, "dong-lua": 35, "am-thuc": 22, "hue": 38, "cuoc-song": 38,
+    "trien-lam": 48, "van-hoa": 42, "xe-buyt": 40, "hoi-an": 37, "kho-bau": 53 };
+  function veBannerAnh(goc) {
+    var ds = (goc || document).querySelectorAll("[data-ttv-banner]");
+    for (var i = 0; i < ds.length; i++) (function (el) {
+      var ten = el.getAttribute("data-ttv-banner");
+      if (!Object.prototype.hasOwnProperty.call(BANNER_TAM, ten) || el.querySelector("img.ttv-banner-anh")) return;
+      var duong = GOC_BO_MAU + "v1/banner/" + ten;
+      var img = document.createElement("img");
+      img.className = "ttv-banner-anh";
+      img.alt = ""; img.setAttribute("aria-hidden", "true");
+      img.width = 1536; img.height = 670; img.decoding = "async";
+      try { img.fetchPriority = "high"; } catch (e) {}
+      img.style.objectPosition = BANNER_TAM[ten] + "% 55%";
+      img.addEventListener("error", function () { el.classList.remove("ttv-co-banner"); if (img.parentNode) img.parentNode.removeChild(img); });
+      img.sizes = "100vw";
+      img.srcset = duong + "-800.webp 800w, " + duong + ".webp 1536w";
+      img.src = duong + ".webp";
+      el.insertBefore(img, el.firstChild);
+      el.classList.add("ttv-co-banner");
+    })(ds[i]);
+  }
+
   function khoiDong() {
     ngheNgonNguCong();
     ngheSoTay();
@@ -568,6 +595,7 @@
     if (hienTai) ganMauGoc(document.documentElement, hienTai);
 
     trangTriCanh();
+    veBannerAnh();
 
     if (!trongKhung && !document.querySelector("[data-ttv-khong-thanh]")) {
       thanh = veThanh();
@@ -1094,6 +1122,7 @@
       return false;
     },
     trangTriCanh: trangTriCanh,
+    veBannerAnh: veBannerAnh,       // TTV.veBannerAnh() – chèn ảnh cho [data-ttv-banner]
     bieuTuong: bieuTuong,
     // Phản hồi theo loại lỗi (29-11-2026, D5): TTV.goiYLoi(TTV.loaiLoi(dapAn, traLoi)) → câu gợi ý ngắn,
     // nói về bài làm, không nói về con người (Hattie & Timperley, 2007). Không có loại lỗi → "Thử lại nhé".
